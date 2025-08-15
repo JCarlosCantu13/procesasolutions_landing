@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procesa Solutions | Transformamos procesos, potenciamos resultados</title>
+    <meta name="description" content="Acompañamos a empresas y pymes en crecimiento a escalar sus procesos mediante soluciones inteligentes, accesibles y diseñadas a medida">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1e3a8a',        // Azul marino
+                        'secondary': '#0ea5e9',      // Celeste
+                        'accent': '#dc2626',         // Rojo
+                        'accent-light': '#f87171',   // Rojo claro
+                        'dark': '#1f2937',           // Gris oscuro
+                        'light': '#f8fafc',         // Gris muy claro
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0ea5e9 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+        }
+        .gradient-red {
+            background: linear-gradient(135deg, #7f1d1d 0%, #f87171 100%);
+        }
+        .gradient-blue {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0ea5e9 100%);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #dc2626 0%, #f87171 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .team-card {
+            transition: all 0.3s ease;
+        }
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        .social-icon:hover {
+            transform: scale(1.2);
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-image {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+        .chart-bar-blue {
+            background: linear-gradient(to top, #1e3a8a, #0ea5e9);
+            transform-origin: bottom;
+            transform: scaleY(0);
+            opacity: 0;
+            transition: all 0.8s ease-out;
+        }
+        .chart-bar-red {
+            background: linear-gradient(to top, #7f1d1d, #f87171);
+            transform-origin: bottom;
+            transform: scaleY(0);
+            opacity: 0;
+            transition: all 0.8s ease-out;
+        }
+        
+        .chart-bar-blue.animate,
+        .chart-bar-red.animate {
+            animation: growUp 2s ease-out forwards;
+        }
+        
+        @keyframes growUp {
+            0% {
+                transform: scaleY(0);
+                opacity: 0;
+            }
+            100% {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+        
+        .chart-container {
+            animation: fadeInUp 1.5s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+                box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.8;
+                box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+                box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+            }
+        }
+        
+        .stats-card {
+            animation: slideInRight 1.8s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            0% {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .chart-bar-blue:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+        .chart-bar-red:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+        .chart-bar-blue:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+        .chart-bar-red:nth-child(4) {
+            animation-delay: 0.8s;
+        }
+        .chart-bar-blue:nth-child(5) {
+            animation-delay: 1.0s;
+        }
+        
+        /* Ensure chart bars are visible */
+        .chart-bar-blue,
+        .chart-bar-red {
+            min-height: 20px;
+            width: 100%;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Chart container improvements */
+        .chart-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-container .bg-white\/10 {
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="font-inter bg-light">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-md z-50 border-b border-gray-200">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="logo-container">
+                    <img src="logotipo.jpeg" alt="Procesa Solutions Logo" class="logo-image">
+                    <h2 class="text-xl font-bold text-primary">
+                        Procesa Solutions
+                    </h2>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-primary transition-colors">Inicio</a>
+                    <a href="#services" class="text-gray-700 hover:text-primary transition-colors">Servicios</a>
+                    <a href="#products" class="text-gray-700 hover:text-primary transition-colors">Productos</a>
+                    <a href="#team" class="text-gray-700 hover:text-primary transition-colors">Equipo</a>
+                    <a href="#contact" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors">
+                        Contacto
+                    </a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-primary">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-gray-700 hover:text-primary">Inicio</a>
+                <a href="#services" class="block px-3 py-2 text-gray-700 hover:text-primary">Servicios</a>
+                <a href="#products" class="block px-3 py-2 text-gray-700 hover:text-primary">Productos</a>
+                <a href="#team" class="block px-3 py-2 text-gray-700 hover:text-primary">Equipo</a>
+                <a href="#contact" class="block px-3 py-2 text-primary font-medium">Contacto</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg text-white pt-20 pb-16 min-h-screen flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <h1 class="text-4xl md:text-6xl font-bold leading-tight">
+                        <span class="gradient-text">Transformamos procesos,</span><br>
+                        potenciamos resultados
+                    </h1>
+                    <p class="text-xl text-white/90 leading-relaxed">
+                        Acompañamos a empresas y pymes en crecimiento a escalar sus procesos mediante 
+                        soluciones inteligentes, accesibles y diseñadas a medida.
+                    </p>
+                    
+                    <!-- Value Props -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 py-8">
+                        <div class="glass-effect rounded-lg p-4">
+                            <div class="text-accent-light text-2xl font-bold">⚡</div>
+                            <div class="text-sm text-white/90">Automatización de procesos</div>
+                        </div>
+                        <div class="glass-effect rounded-lg p-4">
+                            <div class="text-accent-light text-2xl font-bold">📊</div>
+                            <div class="text-sm text-white/90">Análisis de datos</div>
+                        </div>
+                        <div class="glass-effect rounded-lg p-4">
+                            <div class="text-accent-light text-2xl font-bold">🎯</div>
+                            <div class="text-sm text-white/90">Trazabilidad operativa</div>
+                        </div>
+                        <div class="glass-effect rounded-lg p-4">
+                            <div class="text-accent-light text-2xl font-bold">📈</div>
+                            <div class="text-sm text-white/90">Escalabilidad</div>
+                        </div>
+                    </div>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors text-center">
+                            Solicitar Consultoría
+                        </a>
+                        <a href="#services" class="border-2 border-white/30 text-white px-8 py-3 rounded-lg font-semibold hover:bg-white/10 transition-colors text-center">
+                            Conocer Servicios
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Dashboard Mockup -->
+                <div class="glass-effect rounded-2xl p-6 chart-container">
+                    <div class="bg-white/10 rounded-lg p-4 mb-4">
+                        <div class="flex items-center space-x-2 mb-4">
+                            <div class="w-3 h-3 bg-accent rounded-full pulse-animation"></div>
+                            <div class="w-3 h-3 bg-accent-light rounded-full pulse-animation" style="animation-delay: 0.5s;"></div>
+                            <div class="w-3 h-3 bg-secondary rounded-full pulse-animation" style="animation-delay: 1s;"></div>
+                        </div>
+                        <div class="grid grid-cols-5 gap-2 h-24 items-end">
+                            <div class="chart-bar-blue rounded h-16"></div>
+                            <div class="chart-bar-red rounded h-20"></div>
+                            <div class="chart-bar-blue rounded h-12"></div>
+                            <div class="chart-bar-red rounded h-24"></div>
+                            <div class="chart-bar-blue rounded h-18"></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white/10 rounded-lg p-4 text-center stats-card">
+                            <div class="text-2xl font-bold text-accent-light">+200%</div>
+                            <div class="text-sm text-white/80">Eficiencia</div>
+                        </div>
+                        <div class="bg-white/10 rounded-lg p-4 text-center stats-card" style="animation-delay: 0.3s;">
+                            <div class="text-2xl font-bold text-accent-light">-80%</div>
+                            <div class="text-sm text-white/80">Tiempo manual</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-dark mb-4">Nuestros Servicios</h2>
+                <p class="text-xl text-gray-600">Soluciones diseñadas para cada etapa de crecimiento</p>
+            </div>
+            
+            <!-- Service Packages -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <!-- Digital Start -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg border border-primary/20 hover:shadow-xl transition-shadow">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-rocket text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark mb-2">DIGITAL START</h3>
+                        <p class="text-primary font-semibold">Optimización Básica</p>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-secondary mr-3 mt-1"></i>
+                            <span>Diagnóstico de procesos clave</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-secondary mr-3 mt-1"></i>
+                            <span>Herramientas básicas (CRM, Google Workspace)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-secondary mr-3 mt-1"></i>
+                            <span>Automatización simple (hasta 3 flujos)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-secondary mr-3 mt-1"></i>
+                            <span>Capacitación básica</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-secondary mr-3 mt-1"></i>
+                            <span>Manual de procesos inicial</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+                        Solicitar Información
+                    </button>
+                </div>
+                
+                <!-- Process Boost -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg border-2 border-accent relative hover:shadow-xl transition-shadow">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-accent text-white px-4 py-1 rounded-full text-sm font-medium">
+                        Más Popular
+                    </div>
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-cogs text-accent text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark mb-2">PROCESS BOOST</h3>
+                        <p class="text-accent font-semibold">Escalabilidad Operativa</p>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-secondary mr-3 mt-1"></i>
+                            <span>Análisis detallado de procesos</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-secondary mr-3 mt-1"></i>
+                            <span>Automatización de flujos internos</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-secondary mr-3 mt-1"></i>
+                            <span>Dashboard de control (Power BI)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-secondary mr-3 mt-1"></i>
+                            <span>Integración de sistemas</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-secondary mr-3 mt-1"></i>
+                            <span>Capacitación completa</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-accent text-white py-3 rounded-lg font-semibold hover:bg-accent/90 transition-colors">
+                        Solicitar Información
+                    </button>
+                </div>
+                
+                <!-- Scale Pro -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg border border-secondary/20 hover:shadow-xl transition-shadow">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-crown text-secondary text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark mb-2">SCALE PRO</h3>
+                        <p class="text-secondary font-semibold">Transformación Integral</p>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-secondary mr-3 mt-1"></i>
+                            <span>Arquitectura digital escalable</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-secondary mr-3 mt-1"></i>
+                            <span>Implementación de ERP</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-secondary mr-3 mt-1"></i>
+                            <span>Automatización avanzada (5+ procesos)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-secondary mr-3 mt-1"></i>
+                            <span>Dashboards en tiempo real</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-secondary mr-3 mt-1"></i>
+                            <span>Soporte mensual incluido</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-secondary text-white py-3 rounded-lg font-semibold hover:bg-secondary/90 transition-colors">
+                        Solicitar Información
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-dark mb-4">Nuestros Productos</h2>
+                <p class="text-xl text-gray-600">Plataformas especializadas para cada necesidad</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- ZKALO -->
+                <div class="bg-gradient-to-br from-primary/5 to-primary/10 rounded-2xl p-8 border border-primary/20">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white font-bold text-2xl">Z</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-primary mb-2">ZKALO.COM</h3>
+                        <p class="text-gray-600">Automatización y Escalabilidad</p>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-primary mr-3 mt-1"></i>
+                            <span>Optimización de tareas repetitivas</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-primary mr-3 mt-1"></i>
+                            <span>Gestión integrada de sistemas</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-primary mr-3 mt-1"></i>
+                            <span>Gestión de proyectos con IA</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-primary mr-3 mt-1"></i>
+                            <span>Automatización de marketing</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-primary mr-3 mt-1"></i>
+                            <span>Plataformas colaborativas</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- KREXKO -->
+                <div class="bg-gradient-to-br from-accent/5 to-accent/10 rounded-2xl p-8 border border-accent/20">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-accent rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white font-bold text-2xl">K</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-accent mb-2">KREXKO.COM</h3>
+                        <p class="text-gray-600">Analytics y Data Quality</p>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-accent mr-3 mt-1"></i>
+                            <span>Análisis de datos y visualización</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-accent mr-3 mt-1"></i>
+                            <span>Dashboards complejos (Power BI)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-accent mr-3 mt-1"></i>
+                            <span>Reportes programados</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-accent mr-3 mt-1"></i>
+                            <span>Alertas inteligentes</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-accent mr-3 mt-1"></i>
+                            <span>Recomendaciones automáticas</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- DATIXK -->
+                <div class="bg-gradient-to-br from-secondary/5 to-secondary/10 rounded-2xl p-8 border border-secondary/20">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-secondary rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white font-bold text-2xl">D</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-secondary mb-2">DATIXK.COM</h3>
+                        <p class="text-gray-600">Trazabilidad y Datos</p>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-secondary mr-3 mt-1"></i>
+                            <span>Limpieza y depuración de datos</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-secondary mr-3 mt-1"></i>
+                            <span>Arquitectura de datos</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-secondary mr-3 mt-1"></i>
+                            <span>Base de datos centralizada</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-secondary mr-3 mt-1"></i>
+                            <span>Gobierno de datos</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-secondary mr-3 mt-1"></i>
+                            <span>Mantenimiento y backups</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-20 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-dark mb-4">Nuestro Equipo</h2>
+                <p class="text-xl text-gray-600">Profesionales especializados en transformación digital</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Maria Elena Recalde -->
+                <div class="team-card bg-gradient-to-br from-blue-50 to-primary/10 rounded-2xl p-8 text-center shadow-lg border border-primary/20">
+                    <div class="relative mb-6">
+                        <div class="w-32 h-32 mx-auto rounded-full gradient-blue flex items-center justify-center text-white text-4xl font-bold shadow-lg">
+                            MR
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-secondary rounded-full border-4 border-white pulse-animation"></div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark mb-2">Maria Elena Recalde</h3>
+                    <p class="text-primary font-semibold mb-4">CEO</p>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-sm">
+                        Especialista en diagnóstico de necesidades y problemáticas empresariales. 
+                        Liderazgo en desarrollo de casos de uso, diseño de soluciones end-to-end y 
+                        acompañamiento en procesos de migración e implementación.
+                    </p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#" class="social-icon w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/80">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-icon w-10 h-10 bg-secondary text-white rounded-full flex items-center justify-center hover:bg-secondary/80">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Agustina Ivanna Ruston -->
+                <div class="team-card bg-gradient-to-br from-red-50 to-accent/10 rounded-2xl p-8 text-center shadow-lg border border-accent/20">
+                    <div class="relative mb-6">
+                        <div class="w-32 h-32 mx-auto rounded-full gradient-red flex items-center justify-center text-white text-4xl font-bold shadow-lg">
+                            AR
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-secondary rounded-full border-4 border-white pulse-animation"></div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark mb-2">Agustina Ivanna Ruston</h3>
+                    <p class="text-accent font-semibold mb-4">CPO</p>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-sm">
+                        Experta en diseño de producto y soluciones técnicas end-to-end. 
+                        Coordinación de implementaciones, testeos de usuario y detección de 
+                        dependencias para asegurar el éxito de los proyectos.
+                    </p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#" class="social-icon w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/80">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-icon w-10 h-10 bg-accent text-white rounded-full flex items-center justify-center hover:bg-accent/80">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Juan Carlos Cantú -->
+                <div class="team-card bg-gradient-to-br from-sky-50 to-secondary/10 rounded-2xl p-8 text-center shadow-lg border border-secondary/20">
+                    <div class="relative mb-6">
+                        <div class="w-32 h-32 mx-auto rounded-full gradient-blue flex items-center justify-center text-white text-4xl font-bold shadow-lg">
+                            JC
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-secondary rounded-full border-4 border-white pulse-animation"></div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark mb-2">Juan Carlos Cantú</h3>
+                    <p class="text-secondary font-semibold mb-4">CTO</p>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-sm">
+                        Especialista en análisis de viabilidad de soluciones técnicas. 
+                        Liderazgo en testeos de desarrollo, manuales técnicos y 
+                        migración de procesos para asegurar implementaciones exitosas.
+                    </p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#" class="social-icon w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/80">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-icon w-10 h-10 bg-dark text-white rounded-full flex items-center justify-center hover:bg-gray-700">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-icon w-10 h-10 bg-secondary text-white rounded-full flex items-center justify-center hover:bg-secondary/80">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Values -->
+            <div class="mt-16 bg-white rounded-2xl p-8 shadow-lg">
+                <h3 class="text-2xl font-bold text-center text-dark mb-8">¿En qué nos enfocamos?</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-clock text-primary"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-dark mb-2">Procesos lentos y desorganizados</h4>
+                            <p class="text-gray-600 text-sm">Transformamos procesos manuales en flujos digitales eficientes</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-secondary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-eye text-secondary"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-dark mb-2">Falta de visibilidad</h4>
+                            <p class="text-gray-600 text-sm">Proporcionamos control total sobre las operaciones diarias</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-accent/10 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-chart-line text-accent"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-dark mb-2">Decisiones basadas en datos</h4>
+                            <p class="text-gray-600 text-sm">Aseguramos que cada decisión esté respaldada por datos reales</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-sync text-primary"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-dark mb-2">Tareas repetitivas</h4>
+                            <p class="text-gray-600 text-sm">Automatizamos para rentabilizar el tiempo perdido</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-4xl font-bold text-dark mb-6">¿Listo para transformar tu negocio?</h2>
+                    <p class="text-xl text-gray-600 mb-8">
+                        Contáctanos para una consultoría personalizada y descubre cómo podemos 
+                        optimizar tus procesos y potenciar tus resultados.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-secondary mr-4 text-xl"></i>
+                            <span class="text-lg">Consultoría inicial gratuita</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-secondary mr-4 text-xl"></i>
+                            <span class="text-lg">Diagnóstico personalizado</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-secondary mr-4 text-xl"></i>
+                            <span class="text-lg">Propuesta de implementación por etapas</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-secondary mr-4 text-xl"></i>
+                            <span class="text-lg">Seguimiento post-implementación</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 p-6 gradient-blue rounded-lg text-white">
+                        <h3 class="font-bold mb-2">¿Qué garantizamos?</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li>• Mayor productividad y eficiencia operativa</li>
+                            <li>• Decisiones estratégicas respaldadas por datos</li>
+                            <li>• Escalabilidad sin necesidad de crecer en estructura</li>
+                            <li>• Visibilidad completa de punta a punta del negocio</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-light rounded-2xl p-8 shadow-lg border border-gray-200">
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nombre completo</label>
+                            <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Empresa</label>
+                            <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tipo de servicio de interés</label>
+                            <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">Selecciona un servicio</option>
+                                <option value="digital-start">Digital Start - Optimización Básica</option>
+                                <option value="process-boost">Process Boost - Escalabilidad Operativa</option>
+                                <option value="scale-pro">Scale Pro - Transformación Integral</option>
+                                <option value="consultoria">Consultoría personalizada</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Describe tu desafío actual</label>
+                            <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Cuéntanos sobre los procesos que necesitas optimizar..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+                            Solicitar Consultoría Gratuita
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="logo-container mb-4">
+                        <img src="logotipo.jpeg" alt="Procesa Solutions Logo" class="logo-image filter brightness-0 invert">
+                        <h3 class="text-xl font-bold text-white">
+                            Procesa Solutions
+                        </h3>
+                    </div>
+                    <p class="text-gray-400">Transformamos procesos, potenciamos resultados. Soluciones inteligentes para empresas en crecimiento.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4 text-primary">Servicios</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#services" class="hover:text-white transition-colors">Digital Start</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Process Boost</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Scale Pro</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Consultoría</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4 text-primary">Productos</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#products" class="hover:text-white transition-colors">ZKALO.COM</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors">KREXKO.COM</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors">DATIXK.COM</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4 text-primary">Empresa</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#team" class="hover:text-white transition-colors">Equipo</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contacto</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Casos de éxito</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Procesa Solutions. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
