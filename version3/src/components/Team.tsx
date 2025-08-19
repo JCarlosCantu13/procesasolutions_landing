@@ -94,7 +94,6 @@ const Team: React.FC = () => {
       secondary: "bg-green-200/10"
     },
     text: {
-      subtitle: "text-green-100",
       specialization: "from-green-50 to-emerald-50"
     }
   };
@@ -107,7 +106,6 @@ const Team: React.FC = () => {
       secondary: "bg-red-200/10"
     },
     text: {
-      subtitle: "text-red-100",
       specialization: "from-primary-50 to-secondary-50"
     }
   };
@@ -154,7 +152,7 @@ const Team: React.FC = () => {
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
             Nuestro Equipo
           </h2>
-          <p className={`text-xl ${colorScheme.text.subtitle} max-w-3xl mx-auto`}>
+          <p className="text-xl text-white max-w-3xl mx-auto">
             Profesionales especializados en transformación digital
           </p>
         </div>
@@ -170,14 +168,14 @@ const Team: React.FC = () => {
             {/* Navigation Arrows - Responsive positioning */}
             <button
               onClick={prevMember}
-              className="absolute left-2 top-1/2 transform -translate-y-1/2 z-20 bg-white/90 rounded-full p-3 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110 hover:bg-white lg:left-2"
+              className="absolute left-2 top-1/2 transform -translate-y-1/2 z-20 bg-white/90 rounded-full p-3 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110 hover:bg-white lg:left-2 hidden"
             >
               <ChevronLeft className="w-5 h-5 chevron-color" />
             </button>
             
             <button
               onClick={nextMember}
-              className="absolute right-2 top-1/2 transform -translate-y-1/2 z-20 bg-white/90 rounded-full p-3 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110 hover:bg-white lg:left-[calc(40%-20px)] lg:right-auto"
+              className="absolute right-2 top-1/2 transform -translate-y-1/2 z-20 bg-white/90 rounded-full p-3 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110 hover:bg-white lg:left-[calc(40%-20px)] lg:right-auto hidden"
             >
               <ChevronRight className="w-5 h-5 chevron-color" />
             </button>
@@ -194,11 +192,11 @@ const Team: React.FC = () => {
                         : 'opacity-0 scale-95 absolute translate-x-full'
                     } ${isTransitioning && index === currentMember ? 'scale-105' : ''}`}
                   >
-                    <div className="bg-white rounded-3xl p-6 shadow-2xl border border-gray-200 max-w-sm mx-auto">
+                    <div className="bg-white/30 backdrop-blur-md rounded-3xl p-6 shadow-lg border border-white/20 max-w-sm mx-auto">
                       {/* Background decoration */}
-                      <div className={`absolute top-0 right-0 w-20 h-20 ${isGreenTheme ? 'bg-gradient-to-br from-green-200/30 to-green-200/30' : 'bg-gradient-to-br from-red-200/30 to-accent-200/30'} rounded-full -translate-y-10 translate-x-10`}></div>
-                      <div className={`absolute bottom-0 left-0 w-16 h-16 ${isGreenTheme ? 'bg-gradient-to-br from-green-200/30 to-green-300/30' : 'bg-gradient-to-br from-accent-200/30 to-red-300/30'} rounded-full translate-y-8 -translate-x-8`}></div>
-
+                      <div className={`absolute top-0 right-0 w-20 h-20 ${isGreenTheme ? 'bg-gradient-to-br from-green-200/20 to-green-200/20' : 'bg-gradient-to-br from-red-200/20 to-accent-200/20'} rounded-full -translate-y-10 translate-x-10`}></div>
+                      <div className={`absolute bottom-0 left-0 w-16 h-16 ${isGreenTheme ? 'bg-gradient-to-br from-green-200/20 to-green-300/20' : 'bg-gradient-to-br from-accent-200/20 to-red-300/20'} rounded-full translate-y-8 -translate-x-8`}></div>
+    
                       <div className="relative z-10 text-center">
                         {/* Photo Container - Larger for mobile */}
                         <div className="relative mb-6">
@@ -252,7 +250,7 @@ const Team: React.FC = () => {
             </div>
 
             {/* Desktop Layout - Three Cards with Circular Rotation */}
-            <div className="hidden lg:block w-1/2 px-6 relative overflow-hidden">
+            <div className="hidden lg:block w-1/2 px-6 py-32 relative overflow-hidden">
               <div className={`flex items-center justify-center transition-all duration-700 ease-in-out ${isTransitioning ? 'transform scale-105' : ''}`} style={{ width: '150%', marginLeft: '-25%' }}>
                 {/* Show all 3 cards with circular arrangement */}
                 {Array.from({ length: 3 }, (_, displayIndex) => {
@@ -277,11 +275,11 @@ const Team: React.FC = () => {
                     <div
                       key={`${memberIndex}-${displayIndex}`}
                       onClick={() => goToMember(memberIndex)}
-                      className="w-1/3 flex-shrink-0 px-2"
+                      className={`w-1/3 flex-shrink-0 px-2 relative ${isActive ? 'z-20' : 'z-10'}`}
                     >
                       <div className={`cursor-pointer transition-all duration-700 transform ${
                         isActive
-                          ? 'scale-150 opacity-100 z-10'
+                          ? 'scale-150 opacity-100'
                           : 'scale-100 opacity-65 hover:opacity-85 hover:scale-105'
                       } ${
                         isTransitioning
@@ -290,21 +288,21 @@ const Team: React.FC = () => {
                       }`}>
                         <div className={`rounded-3xl relative overflow-hidden transition-all duration-500 ${
                           isActive
-                            ? 'p-6 min-h-[420px] flex flex-col justify-center'
-                            : 'p-5 min-h-[180px] flex flex-col justify-center'
+                            ? 'p-6 min-h-[420px] flex flex-col justify-center bg-white/30 backdrop-blur-md border border-white/20 shadow-lg'
+                            : 'p-5 min-h-[180px] flex flex-col justify-center bg-white/10 backdrop-blur-sm border border-white/10'
                         }`}>
                           {/* Background decoration - adjusted for better positioning */}
-                          <div className={`absolute top-0 right-0 ${isGreenTheme ? 'bg-gradient-to-br from-green-200/30 to-green-200/30' : 'bg-gradient-to-br from-red-200/30 to-accent-200/30'} rounded-full ${
+                          <div className={`absolute top-0 right-0 ${isGreenTheme ? 'bg-gradient-to-br from-green-200/20 to-green-200/20' : 'bg-gradient-to-br from-red-200/20 to-accent-200/20'} rounded-full ${
                             isActive ? 'w-20 h-20 -translate-y-10 translate-x-10' : 'w-12 h-12 -translate-y-6 translate-x-6'
                           }`}></div>
-                          <div className={`absolute bottom-0 left-0 ${isGreenTheme ? 'bg-gradient-to-br from-green-200/30 to-green-300/30' : 'bg-gradient-to-br from-accent-200/30 to-red-300/30'} rounded-full ${
+                          <div className={`absolute bottom-0 left-0 ${isGreenTheme ? 'bg-gradient-to-br from-green-200/20 to-green-300/20' : 'bg-gradient-to-br from-accent-200/20 to-red-300/20'} rounded-full ${
                             isActive ? 'w-16 h-16 translate-y-8 -translate-x-8' : 'w-8 h-8 translate-y-4 -translate-x-4'
                           }`}></div>
-
+    
                           <div className="relative z-10 text-center flex flex-col items-center justify-center h-full"> 
                             {/* Photo Container */}
                             <div className={`relative ${isActive ? 'mb-6' : 'mb-2'}`}>
-                              <div className={`mx-auto rounded-3xl bg-gray-200 overflow-hidden relative transition-all duration-500 ${
+                              <div className={`mx-auto rounded-3xl bg-gray-200/50 overflow-hidden relative transition-all duration-500 ${
                                 isActive ? 'w-56 h-56' : 'w-28 h-28'
                               }`}>
                                                                   {/* Team member photo */}
@@ -329,7 +327,7 @@ const Team: React.FC = () => {
                             </div>
                             {/* Name only */}
                             <h3 className={`font-bold text-white transition-all duration-500 text-center drop-shadow-lg ${
-                              isActive ? 'text-xl leading-tight' : 'text-sm leading-tight'
+                              isActive ? 'text-2xl leading-tight' : 'text-lg leading-tight'
                             }`}>
                               {memberData.name}
                             </h3>
@@ -351,18 +349,18 @@ const Team: React.FC = () => {
               } ${
                 isTransitioning ? 'scale-105 translate-y-1' : ''
               }`}>
-                <div className="bg-white rounded-2xl p-8 shadow-2xl border border-gray-200">
+                <div className="bg-white rounded-2xl p-8 shadow-lg border border-gray-200">
                   <div className="flex items-center mb-6">
                     <div className={`w-16 h-16 rounded-full bg-gradient-to-r ${teamMembers[currentMember].color} flex items-center justify-center mr-4`}>
-                      <span className="text-white font-bold text-lg">
+                      <span className="text-white font-bold text-xl">
                         {teamMembers[currentMember].name.split(' ').map(n => n[0]).join('')}
                       </span>
                     </div>
                     <div>
-                      <h4 className="text-xl font-bold text-primary-900">
+                      <h4 className="text-2xl font-bold text-primary-900">
                         {teamMembers[currentMember].name}
                       </h4>
-                      <p className="text-gray-600 font-medium">
+                      <p className="text-lg text-gray-600 font-medium">
                         {teamMembers[currentMember].role}
                       </p>
                     </div>
@@ -372,7 +370,7 @@ const Team: React.FC = () => {
                     <h5 className="text-lg font-semibold text-primary-900 mb-3">
                       Especialización:
                     </h5>
-                    <p className="text-gray-700 leading-relaxed">
+                    <p className="text-xl text-gray-700 leading-relaxed">
                       {teamMembers[currentMember].specialization}
                     </p>
                   </div>
@@ -422,7 +420,7 @@ const Team: React.FC = () => {
 
         {/* Additional Info */}
         <div className="mt-16 text-center">
-          <div className="bg-white/20 backdrop-blur-lg rounded-2xl p-6 lg:p-8 shadow-2xl max-w-6xl mx-auto border border-white/25">
+          <div className="bg-white/20 backdrop-blur-lg rounded-2xl p-6 lg:p-8 shadow-lg max-w-6xl mx-auto border border-white/25">
             <h3 className="text-xl lg:text-2xl font-bold text-white mb-6">
               Un equipo comprometido con tu éxito
             </h3>
