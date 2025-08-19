@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Procesa Solutions - Transformamos procesos, potenciamos resultados. Soluciones inteligentes para empresas en crecimiento." />
+    <meta name="keywords" content="automatización, análisis de datos, transformación digital, procesos empresariales, escalabilidad" />
+    <meta name="author" content="Procesa Solutions" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Procesa Solutions - Transformamos procesos, potenciamos resultados" />
+    <meta property="og:description" content="Acompañamos a empresas y pymes en crecimiento a escalar sus procesos mediante soluciones inteligentes, accesibles y diseñadas a medida." />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Procesa Solutions - Transformamos procesos, potenciamos resultados" />
+    <meta property="twitter:description" content="Acompañamos a empresas y pymes en crecimiento a escalar sus procesos mediante soluciones inteligentes, accesibles y diseñadas a medida." />
+    
+    <title>Procesa Solutions - Transformamos procesos, potenciamos resultados</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: '#eff6ff',
+                500: '#3b82f6',
+                600: '#2563eb',
+                700: '#1d4ed8',
+                800: '#1e40af',
+                900: '#1e3a8a',
+              },
+              secondary: {
+                100: '#e0f2fe',
+                300: '#7dd3fc',
+                500: '#0ea5e9',
+                600: '#0284c7',
+              },
+              accent: {
+                300: '#fca5a5',
+                400: '#f87171',
+                500: '#ef4444',
+                600: '#dc2626',
+                700: '#b91c1c',
+              },
+            },
+            fontFamily: {
+              'inter': ['Inter', 'sans-serif'],
+            },
+            animation: {
+              'float': 'float 6s ease-in-out infinite',
+              'bounce-slow': 'bounce 2s infinite',
+              'pulse-slow': 'pulse 3s infinite',
+              'fade-in': 'fadeIn 0.5s ease-in',
+              'slide-up': 'slideUp 0.5s ease-out',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-20px)' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideUp: {
+                '0%': { transform: 'translateY(20px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+            },
+          },
+        },
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

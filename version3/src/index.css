@@ -1,0 +1,533 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/tailwindcss@3.4.0/base.min.css');
+@import url('https://cdn.tailwindcss.com');
+
+/* =================================================
+   SISTEMA DE TEMAS: AZUL + VERDE ↔ AZUL + ROJO
+   ================================================= */
+
+/* TEMA POR DEFECTO: AZUL + ROJO */
+:root {
+  /* Colores base que no cambian */
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bfdbfe;
+  --blue-300: #93c5fd;
+  --blue-400: #60a5fa;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-800: #1e40af;
+  --blue-900: #1e3a8a;
+  
+  /* Modo AZUL + ROJO: Verde se convierte a rojo */
+  --green-50: #fef2f2;
+  --green-100: #fee2e2;
+  --green-200: #fecaca;
+  --green-300: #fca5a5;
+  --green-400: #f87171;
+  --green-500: #ef4444;
+  --green-600: #dc2626;
+  --green-700: #b91c1c;
+  --green-800: #991b1b;
+  --green-900: #7f1d1d;
+  
+  /* Rojos permanecen rojos */
+  --red-50: #fef2f2;
+  --red-100: #fee2e2;
+  --red-200: #fecaca;
+  --red-300: #fca5a5;
+  --red-400: #f87171;
+  --red-500: #ef4444;
+  --red-600: #dc2626;
+  --red-700: #b91c1c;
+  --red-800: #991b1b;
+  --red-900: #7f1d1d;
+  
+  /* Accent = rojo por defecto */
+  --accent-50: var(--red-50);
+  --accent-100: var(--red-100);
+  --accent-200: var(--red-200);
+  --accent-300: var(--red-300);
+  --accent-400: var(--red-400);
+  --accent-500: var(--red-500);
+  --accent-600: var(--red-600);
+  --accent-700: var(--red-700);
+  --accent-800: var(--red-800);
+  --accent-900: var(--red-900);
+}
+
+/* TEMA VERDE: AZUL + VERDE */
+[data-theme="green"] {
+  /* Modo AZUL + VERDE: Rojo se convierte a verde */
+  --red-50: #f0fdf4;
+  --red-100: #dcfce7;
+  --red-200: #bbf7d0;
+  --red-300: #86efac;
+  --red-400: #4ade80;
+  --red-500: #22c55e;
+  --red-600: #16a34a;
+  --red-700: #15803d;
+  --red-800: #166534;
+  --red-900: #14532d;
+  
+  /* Verde permanece verde */
+  --green-50: #f0fdf4;
+  --green-100: #dcfce7;
+  --green-200: #bbf7d0;
+  --green-300: #86efac;
+  --green-400: #4ade80;
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+  --green-800: #166534;
+  --green-900: #14532d;
+  
+  /* Accent = verde cuando tema verde activo */
+  --accent-50: var(--green-50);
+  --accent-100: var(--green-100);
+  --accent-200: var(--green-200);
+  --accent-300: var(--green-300);
+  --accent-400: var(--green-400);
+  --accent-500: var(--green-500);
+  --accent-600: var(--green-600);
+  --accent-700: var(--green-700);
+  --accent-800: var(--green-800);
+  --accent-900: var(--green-900);
+}
+
+/* =================================================
+   CONVERSIONES FORZADAS
+   ================================================= */
+
+/* MODO VERDE: Forzar TODOS los rojos a verde */
+[data-theme="green"] [class*="red-"],
+[data-theme="green"] [class*="accent-"],
+[data-theme="green"] [class*="bg-red"],
+[data-theme="green"] [class*="text-red"],
+[data-theme="green"] [class*="border-red"],
+[data-theme="green"] [class*="from-red"],
+[data-theme="green"] [class*="via-red"],
+[data-theme="green"] [class*="to-red"],
+[data-theme="green"] [class*="hover:bg-red"],
+[data-theme="green"] [class*="hover:text-red"] {
+  /* Solo afectar si NO son azules */
+}
+
+[data-theme="green"] [class*="red-"]:not([class*="blue"]):not([class*="primary"]):not([class*="secondary"]):not([class*="sky"]):not([class*="indigo"]):not([class*="cyan"]) {
+  background-color: var(--green-500) !important;
+  color: var(--green-600) !important;
+  border-color: var(--green-600) !important;
+}
+
+/* MODO ROJO: Forzar solo algunos verdes específicos a rojo (no emerald) */
+/* Emerald se mantiene sin cambios para preservar íconos verdes naturales */
+
+/* =================================================
+   CLASES ESPECÍFICAS DETALLADAS
+   ================================================= */
+
+/* ==========================================================================
+   == ANULACIÓN FINAL Y DEFINITIVA DE TEMAS ==
+   ========================================================================== */
+
+/* --- TEMA VERDE ACTIVO --- */
+[data-theme="green"] .bg-accent-200 { background-color: var(--green-200) !important; }
+[data-theme="green"] .bg-accent-300 { background-color: var(--green-300) !important; }
+[data-theme="green"] .bg-accent-400 { background-color: var(--green-400) !important; }
+[data-theme="green"] .bg-accent-500 { background-color: var(--green-500) !important; }
+[data-theme="green"] .bg-accent-600 { background-color: var(--green-600) !important; }
+[data-theme="green"] .hover\\:bg-accent-700:hover { background-color: var(--green-700) !important; }
+
+[data-theme="green"] .text-accent-300 { color: var(--green-300) !important; }
+[data-theme="green"] .text-accent-400 { color: var(--green-400) !important; }
+
+[data-theme="green"] .gradient-accent { background: linear-gradient(135deg, var(--green-600) 0%, var(--green-400) 100%) !important; }
+
+
+/* --- TEMA ROJO ACTIVO (POR DEFECTO) --- */
+:not([data-theme="green"]) .bg-green-200 { background-color: var(--red-200) !important; }
+:not([data-theme="green"]) .bg-green-300 { background-color: var(--red-300) !important; }
+:not([data-theme="green"]) .bg-green-400 { background-color: var(--red-400) !important; }
+:not([data-theme="green"]) .bg-green-500 { background-color: var(--red-500) !important; }
+:not([data-theme="green"]) .bg-green-600 { background-color: var(--red-600) !important; }
+:not([data-theme="green"]) .hover\\:bg-green-700:hover { background-color: var(--red-700) !important; }
+
+:not([data-theme="green"]) .text-green-300 { color: var(--red-300) !important; }
+:not([data-theme="green"]) .text-green-400 { color: var(--red-400) !important; }
+
+:not([data-theme="green"]) .text-emerald-500 { color: var(--red-500) !important; }
+
+/* BACKGROUNDS VERDES */
+[data-theme="green"] .bg-red-50 { background-color: #f0fdf4 !important; }
+[data-theme="green"] .bg-red-100 { background-color: #dcfce7 !important; }
+[data-theme="green"] .bg-red-200 { background-color: #bbf7d0 !important; }
+[data-theme="green"] .bg-red-300 { background-color: #86efac !important; }
+[data-theme="green"] .bg-red-400 { background-color: #4ade80 !important; }
+[data-theme="green"] .bg-red-500 { background-color: #22c55e !important; }
+[data-theme="green"] .bg-red-600 { background-color: #16a34a !important; }
+[data-theme="green"] .bg-red-700 { background-color: #15803d !important; }
+[data-theme="green"] .bg-red-800 { background-color: #166534 !important; }
+[data-theme="green"] .bg-red-900 { background-color: #14532d !important; }
+
+[data-theme="green"] .bg-accent-50 { background-color: #f0fdf4 !important; }
+[data-theme="green"] .bg-accent-100 { background-color: #dcfce7 !important; }
+[data-theme="green"] .bg-accent-200 { background-color: #bbf7d0 !important; }
+[data-theme="green"] .bg-accent-300 { background-color: #86efac !important; }
+[data-theme="green"] .bg-accent-400 { background-color: #4ade80 !important; }
+[data-theme="green"] .bg-accent-500 { background-color: #22c55e !important; }
+[data-theme="green"] .bg-accent-600 { background-color: #16a34a !important; }
+[data-theme="green"] .bg-accent-700 { background-color: #15803d !important; }
+[data-theme="green"] .bg-accent-800 { background-color: #166534 !important; }
+[data-theme="green"] .bg-accent-900 { background-color: #14532d !important; }
+
+/* TEXTOS VERDES */
+[data-theme="green"] .text-red-50 { color: #f0fdf4 !important; }
+[data-theme="green"] .text-red-100 { color: #dcfce7 !important; }
+[data-theme="green"] .text-red-200 { color: #bbf7d0 !important; }
+[data-theme="green"] .text-red-300 { color: #86efac !important; }
+[data-theme="green"] .text-red-400 { color: #4ade80 !important; }
+[data-theme="green"] .text-red-500 { color: #22c55e !important; }
+[data-theme="green"] .text-red-600 { color: #16a34a !important; }
+[data-theme="green"] .text-red-700 { color: #15803d !important; }
+[data-theme="green"] .text-red-800 { color: #166534 !important; }
+[data-theme="green"] .text-red-900 { color: #14532d !important; }
+
+/* GRADIENTES VERDES */
+[data-theme="green"] .from-red-200 { --tw-gradient-from: #bbf7d0 !important; }
+[data-theme="green"] .from-red-300 { --tw-gradient-from: #86efac !important; }
+[data-theme="green"] .from-red-400 { --tw-gradient-from: #4ade80 !important; }
+[data-theme="green"] .from-red-500 { --tw-gradient-from: #22c55e !important; }
+[data-theme="green"] .from-red-600 { --tw-gradient-from: #16a34a !important; }
+[data-theme="green"] .to-red-200 { --tw-gradient-to: #bbf7d0 !important; }
+[data-theme="green"] .to-red-300 { --tw-gradient-to: #86efac !important; }
+[data-theme="green"] .to-red-400 { --tw-gradient-to: #4ade80 !important; }
+[data-theme="green"] .to-red-500 { --tw-gradient-to: #22c55e !important; }
+[data-theme="green"] .to-red-600 { --tw-gradient-to: #16a34a !important; }
+[data-theme="green"] .from-accent-200 { --tw-gradient-from: #bbf7d0 !important; }
+[data-theme="green"] .from-accent-300 { --tw-gradient-from: #86efac !important; }
+[data-theme="green"] .from-accent-400 { --tw-gradient-from: #4ade80 !important; }
+[data-theme="green"] .from-accent-500 { --tw-gradient-from: #22c55e !important; }
+[data-theme="green"] .from-accent-600 { --tw-gradient-from: #16a34a !important; }
+[data-theme="green"] .to-accent-200 { --tw-gradient-to: #bbf7d0 !important; }
+[data-theme="green"] .to-accent-300 { --tw-gradient-to: #86efac !important; }
+[data-theme="green"] .to-accent-400 { --tw-gradient-to: #4ade80 !important; }
+[data-theme="green"] .to-accent-500 { --tw-gradient-to: #22c55e !important; }
+[data-theme="green"] .to-accent-600 { --tw-gradient-to: #16a34a !important; }
+
+/* BACKGROUNDS ROJOS */
+:not([data-theme="green"]) .bg-green-50 { background-color: #fef2f2 !important; }
+:not([data-theme="green"]) .bg-green-100 { background-color: #fee2e2 !important; }
+:not([data-theme="green"]) .bg-green-200 { background-color: #fecaca !important; }
+:not([data-theme="green"]) .bg-green-300 { background-color: #fca5a5 !important; }
+:not([data-theme="green"]) .bg-green-400 { background-color: #f87171 !important; }
+:not([data-theme="green"]) .bg-green-500 { background-color: #ef4444 !important; }
+:not([data-theme="green"]) .bg-green-600 { background-color: #dc2626 !important; }
+:not([data-theme="green"]) .bg-green-700 { background-color: #b91c1c !important; }
+:not([data-theme="green"]) .bg-green-800 { background-color: #991b1b !important; }
+:not([data-theme="green"]) .bg-green-900 { background-color: #7f1d1d !important; }
+
+/* EMERALD mantiene sus colores naturales para íconos */
+
+/* TEXTOS ROJOS */
+:not([data-theme="green"]) .text-green-50 { color: #fef2f2 !important; }
+:not([data-theme="green"]) .text-green-100 { color: #fee2e2 !important; }
+:not([data-theme="green"]) .text-green-200 { color: #fecaca !important; }
+:not([data-theme="green"]) .text-green-300 { color: #fca5a5 !important; }
+:not([data-theme="green"]) .text-green-400 { color: #f87171 !important; }
+:not([data-theme="green"]) .text-green-500 { color: #ef4444 !important; }
+:not([data-theme="green"]) .text-green-600 { color: #dc2626 !important; }
+:not([data-theme="green"]) .text-green-700 { color: #b91c1c !important; }
+:not([data-theme="green"]) .text-green-800 { color: #991b1b !important; }
+:not([data-theme="green"]) .text-green-900 { color: #7f1d1d !important; }
+
+/* GRADIENTES ROJOS */
+:not([data-theme="green"]) .from-green-500 { --tw-gradient-from: #ef4444 !important; }
+:not([data-theme="green"]) .from-green-600 { --tw-gradient-from: #dc2626 !important; }
+:not([data-theme="green"]) .to-green-600 { --tw-gradient-to: #dc2626 !important; }
+/* EMERALD gradientes mantienen sus colores naturales */
+
+/* =================================================
+   PRESERVAR AZULES SIEMPRE
+   ================================================= */
+
+/* =================================================
+   REGLAS ULTRA ESPECÍFICAS PARA CASOS PROBLEMÁTICOS
+   ================================================= */
+
+/* INTERCEPTAR TODOS LOS ELEMENTOS QUE ESCAPAN LA CONVERSIÓN */
+
+/* Hero - elementos con accent-300, accent-400 */
+[data-theme="green"] .text-accent-300 { color: #86efac !important; }
+[data-theme="green"] .text-accent-400 { color: #4ade80 !important; }
+[data-theme="green"] .bg-accent-300 { background-color: #86efac !important; }
+[data-theme="green"] .bg-accent-400 { background-color: #4ade80 !important; }
+
+/* Services - badges y botones */
+[data-theme="green"] .ring-accent-500 { --tw-ring-color: #22c55e !important; }
+[data-theme="green"] .bg-accent-600 { background-color: #16a34a !important; }
+[data-theme="green"] .hover\\:bg-accent-700:hover { background-color: #15803d !important; }
+
+/* Productos - gradientes específicos */
+[data-theme="green"] .bg-gradient-to-r.from-accent-600 { --tw-gradient-from: #16a34a !important; }
+[data-theme="green"] .bg-gradient-to-r.to-accent-400 { --tw-gradient-to: #4ade80 !important; }
+
+/* Contact - formulario */
+[data-theme="green"] .from-accent-600.to-accent-500 { 
+  --tw-gradient-from: #16a34a !important; 
+  --tw-gradient-to: #22c55e !important; 
+}
+[data-theme="green"] .hover\\:from-accent-700:hover { --tw-gradient-from: #15803d !important; }
+[data-theme="green"] .hover\\:to-accent-600:hover { --tw-gradient-to: #16a34a !important; }
+
+/* Team - decoraciones flotantes específicas */
+[data-theme="green"] .bg-red-200 { background-color: #bbf7d0 !important; }
+[data-theme="green"] .bg-red-300 { background-color: #86efac !important; }
+[data-theme="green"] .from-red-200\\/30 { --tw-gradient-from: rgba(187, 247, 208, 0.3) !important; }
+[data-theme="green"] .to-accent-200\\/30 { --tw-gradient-to: rgba(187, 247, 208, 0.3) !important; }
+[data-theme="green"] .from-accent-200\\/30 { --tw-gradient-from: rgba(187, 247, 208, 0.3) !important; }
+[data-theme="green"] .to-red-300\\/30 { --tw-gradient-to: rgba(134, 239, 172, 0.3) !important; }
+
+/* FORZAR que gradientes verdes mantengan sus colores cuando está en modo verde */
+[data-theme="green"] .from-green-400 { --tw-gradient-from: #4ade80 !important; }
+[data-theme="green"] .via-green-600 { --tw-gradient-via: #16a34a !important; }
+[data-theme="green"] .to-green-800 { --tw-gradient-to: #166534 !important; }
+
+/* Interceptar elementos con múltiples clases que podrían escapar */
+[data-theme="green"] .bg-gradient-to-br.from-red-200 { --tw-gradient-from: #bbf7d0 !important; }
+[data-theme="green"] .bg-gradient-to-br.to-accent-200 { --tw-gradient-to: #bbf7d0 !important; }
+
+/* CONVERSIÓN OPUESTA - MODO ROJO */
+:not([data-theme="green"]) .from-green-200 { --tw-gradient-from: #fecaca !important; }
+:not([data-theme="green"]) .from-green-300 { --tw-gradient-from: #fca5a5 !important; }
+:not([data-theme="green"]) .from-green-400 { --tw-gradient-from: #f87171 !important; }
+:not([data-theme="green"]) .to-green-200 { --tw-gradient-to: #fecaca !important; }
+:not([data-theme="green"]) .to-green-300 { --tw-gradient-to: #fca5a5 !important; }
+:not([data-theme="green"]) .to-green-400 { --tw-gradient-to: #f87171 !important; }
+
+/* Los azules NUNCA cambian */
+[class*="blue"],
+[class*="primary"],
+[class*="secondary"],
+[class*="sky"],
+[class*="indigo"],
+[class*="cyan"] {
+  /* Estos mantienen sus colores originales */
+}
+
+/* =================================================
+   ESTILOS BASE DE LA APLICACIÓN
+   ================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer components {
+  .gradient-bg {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0ea5e9 100%);
+  }
+  
+  .gradient-accent {
+    background: linear-gradient(135deg, #dc2626 0%, #f87171 100%);
+  }
+  
+  [data-theme="green"] .gradient-accent {
+    background: linear-gradient(135deg, #16a34a 0%, #4ade80 100%) !important;
+  }
+  
+  .glass-effect {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .card-hover {
+    transition: all 0.3s ease;
+  }
+  
+  .card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* =================================================
+   ANIMACIONES PERSONALIZADAS
+   ================================================= */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-30px) scale(1.05);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px) scale(1.02);
+  }
+  50% {
+    transform: translateY(-40px) translateX(0px) scale(1.05);
+  }
+  75% {
+    transform: translateY(-20px) translateX(-10px) scale(1.02);
+  }
+}
+
+@keyframes floatFast {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-25px) rotate(5deg);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translateX(-10px) translateY(0px);
+  }
+  25% {
+    transform: translateX(10px) translateY(-15px);
+  }
+  50% {
+    transform: translateX(20px) translateY(5px);
+  }
+  75% {
+    transform: translateX(-5px) translateY(-10px);
+  }
+  100% {
+    transform: translateX(-10px) translateY(0px);
+  }
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg) translateX(30px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(30px) rotate(-360deg);
+  }
+}
+
+@keyframes wobble {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.6;
+  }
+  33% {
+    transform: translateY(-15px) scale(1.1);
+    opacity: 0.8;
+  }
+  66% {
+    transform: translateY(10px) scale(0.9);
+    opacity: 0.4;
+  }
+}
+
+/* Clases de animación */
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 12s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: floatFast 6s ease-in-out infinite;
+}
+
+.animate-drift {
+  animation: drift 15s linear infinite;
+}
+
+.animate-orbit {
+  animation: orbit 20s linear infinite;
+}
+
+.animate-wobble {
+  animation: wobble 10s ease-in-out infinite;
+}
+
+.animate-bounce-slow {
+  animation: bounce 3s infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse 4s infinite;
+}
+
+/* =================================================
+   REGLAS FINALES ULTRA AGRESIVAS
+   ================================================= */
+
+/* REGLAS SOLO PARA ELEMENTOS ESPECÍFICOS QUE LO NECESITEN */
+/* Ya no se necesitan reglas adicionales porque se corrigieron directamente en los componentes */
+
+/* MODO ROJO: Solo elementos específicos que DEBEN cambiar */
+/* Ya no hay reglas wildcards agresivas - solo las conversiones específicas definidas arriba */
+
+/* Clase específica para el color de las flechas del carrusel */
+.chevron-color {
+  color: var(--red-600); /* Color rojo por defecto */
+}
+[data-theme="green"] .chevron-color {
+  color: var(--green-600) !important; /* Verde cuando el tema es verde */
+}
+
+/* Variable específica para el texto de las estadísticas */
+:root {
+  --stat-text-color: var(--red-900);
+}
+[data-theme="green"] {
+  --stat-text-color: var(--green-900);
+}
+
+/* Clases específicas para los círculos de estadísticas */
+.stat-circle-1 {
+  background: linear-gradient(to right, var(--accent-500), var(--accent-400));
+}
+.stat-circle-2 {
+  background: linear-gradient(to right, var(--red-500), var(--accent-500));
+}
+.stat-circle-3 {
+  background: linear-gradient(to right, var(--accent-600), var(--red-600));
+}
+
+[data-theme="green"] .stat-circle-1,
+[data-theme="green"] .stat-circle-2,
+[data-theme="green"] .stat-circle-3 {
+  background: linear-gradient(to right, var(--green-500), var(--green-400)) !important;
+}
+
+/* Forzar botones del Header a cambiar de color */
+[data-theme="green"] .bg-accent-500 {
+  background-color: var(--green-500) !important;
+}
+[data-theme="green"] .bg-accent-600 {
+  background-color: var(--green-600) !important;
+}
+[data-theme="green"] .hover\\:bg-accent-600:hover {
+  background-color: var(--green-600) !important;
+}
+[data-theme="green"] .hover\\:bg-accent-700:hover {
+  background-color: var(--green-700) !important;
+}

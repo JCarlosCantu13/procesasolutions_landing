@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        @apply font-inter bg-light text-dark;
+    }
+}
+
+@layer components {
+    .gradient-bg {
+        background: linear-gradient(135deg, #1e3a8a 0%, #0ea5e9 100%);
+        background-size: 400% 400%;
+        animation: gradientShift 8s ease infinite;
+    }
+    .gradient-red {
+        background: linear-gradient(135deg, #7f1d1d 0%, #f87171 100%);
+    }
+    .gradient-blue {
+        background: linear-gradient(135deg, #1e3a8a 0%, #0ea5e9 100%);
+    }
+    .gradient-text {
+        background: linear-gradient(135deg, #dc2626 0%, #f87171 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent; /* Fallback for browsers that don't support background-clip */
+    }
+    .glass-effect {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .team-card {
+        transition: all 0.3s ease;
+    }
+    .team-card:hover {
+        transform: translateY(-10px);
+    }
+    .social-icon {
+        transition: all 0.3s ease;
+    }
+    .social-icon:hover {
+        transform: scale(1.2);
+    }
+    .chart-bar-blue {
+        background: linear-gradient(to top, #1e3a8a, #0ea5e9);
+    }
+    .chart-bar-red {
+        background: linear-gradient(to top, #7f1d1d, #f87171);
+    }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
