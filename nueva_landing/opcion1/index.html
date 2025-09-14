@@ -1,0 +1,3881 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procesa Solutions - Transformamos procesos, potenciamos resultados</title>
+    <meta name="description" content="Consultora especializada en procesos y datos para PyMEs. Escalabilidad operativa, calidad de datos y trazabilidad para hacer crecer tu negocio con orden.">
+    <meta name="keywords" content="procesos, datos, pymes, escalabilidad, trazabilidad, analytics, automatización, consultora">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'navy': {
+                            800: '#1e293b',
+                            900: '#0f172a'
+                        },
+                        'data-green': {
+                            100: '#dcfce7',
+                            600: '#16a34a'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'float': 'float 3s ease-in-out infinite',
+                        'counter': 'counter 2s ease-out',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        counter: {
+                            '0%': { transform: 'scale(0.5)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom styles -->
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+        }
+        
+        .data-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #16a34a;
+            border-radius: 50%;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            position: relative;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .team-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .team-card:hover::before {
+            left: 100%;
+        }
+        
+        .counter-number {
+            font-weight: 700;
+            font-size: 3rem;
+            color: #16a34a;
+        }
+        
+        @media (max-width: 768px) {
+            .counter-number {
+                font-size: 2rem;
+            }
+        }
+        
+        
+        .navbar-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(15, 23, 42, 0.9);
+        }
+        
+        .service-icon {
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Parallax Effects */
+        .parallax-bg {
+            transform: translateZ(0);
+            will-change: transform;
+        }
+        
+        .parallax-node {
+            transform-origin: center;
+            filter: drop-shadow(0 0 8px rgba(22, 163, 74, 0.4));
+        }
+        
+        .parallax-line {
+            filter: drop-shadow(0 0 4px rgba(22, 163, 74, 0.3));
+        }
+        
+        .parallax-text {
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+        
+        /* Parallax scroll effect */
+        @media (prefers-reduced-motion: no-preference) {
+            .parallax-bg {
+                transition: transform 0.1s ease-out;
+            }
+        }
+        
+        /* Enhanced hero background */
+        .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            position: relative;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(22, 163, 74, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        /* Dashboard Animations */
+        .dashboard-container {
+            animation: dashboardGlow 4s ease-in-out infinite alternate;
+        }
+        
+        @keyframes dashboardGlow {
+            0% { box-shadow: 0 0 20px rgba(22, 163, 74, 0.2); }
+            100% { box-shadow: 0 0 30px rgba(22, 163, 74, 0.4); }
+        }
+        
+        .chart-bar {
+            height: 0;
+            transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: bottom;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+            transform: translateX(-100%);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .metric-card {
+            transition: all 0.3s ease;
+            animation: metricPulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes metricPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .progress-bar {
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: progressGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes progressGlow {
+            0% { box-shadow: 0 0 5px rgba(22, 163, 74, 0.5); }
+            100% { box-shadow: 0 0 15px rgba(22, 163, 74, 0.8); }
+        }
+        
+        .live-indicator {
+            animation: liveIndicator 2s ease-in-out infinite;
+        }
+        
+        @keyframes liveIndicator {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        .data-timestamp {
+            font-family: 'Courier New', monospace;
+        }
+        
+        /* Chart hover effects */
+        .chart-bar:hover {
+            filter: brightness(1.2);
+            transform: scale(1.05);
+        }
+        
+        /* Analytics Counters */
+        .analytics-counter {
+            transition: all 0.3s ease;
+            animation: counterFloat 2s ease-in-out infinite;
+        }
+        
+        .analytics-counter:nth-child(1) { animation-delay: 0s; }
+        .analytics-counter:nth-child(2) { animation-delay: 0.5s; }
+        .analytics-counter:nth-child(3) { animation-delay: 1s; }
+        
+        @keyframes counterFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-2px); }
+        }
+        
+        .analytics-counter:hover {
+            transform: translateY(-3px) scale(1.02);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .counter-progress {
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: progressPulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes progressPulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+        
+        /* Activity Feed */
+        .activity-item {
+            opacity: 0;
+            transform: translateX(-10px);
+            animation: slideInFeed 0.5s ease-out forwards;
+        }
+        
+        .activity-item:nth-child(1) { animation-delay: 1s; }
+        .activity-item:nth-child(2) { animation-delay: 1.2s; }
+        .activity-item:nth-child(3) { animation-delay: 1.4s; }
+        
+        @keyframes slideInFeed {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .activity-time {
+            font-family: 'Courier New', monospace;
+            color: #6b7280;
+        }
+
+        /* Process Section Refined Animations */
+        .process-step {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .process-step.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .process-step:nth-child(1) { transition-delay: 0.1s; }
+        .process-step:nth-child(2) { transition-delay: 0.2s; }
+        .process-step:nth-child(3) { transition-delay: 0.3s; }
+        .process-step:nth-child(4) { transition-delay: 0.4s; }
+        .process-step:nth-child(5) { transition-delay: 0.5s; }
+
+        /* Refined Progress Bar */
+        .process-progress {
+            transition: width 2s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .process-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: progressShimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes progressShimmer {
+            0% { left: -100%; opacity: 0; }
+            50% { opacity: 1; }
+            100% { left: 100%; opacity: 0; }
+        }
+
+        /* Subtle Floating Animation for Steps */
+        .process-step.animate {
+            animation: processFloat 6s ease-in-out infinite;
+        }
+
+        .process-step:nth-child(1).animate { animation-delay: 0s; }
+        .process-step:nth-child(2).animate { animation-delay: 1.2s; }
+        .process-step:nth-child(3).animate { animation-delay: 2.4s; }
+        .process-step:nth-child(4).animate { animation-delay: 3.6s; }
+        .process-step:nth-child(5).animate { animation-delay: 4.8s; }
+
+        @keyframes processFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Refined Icon Animations */
+        .process-step .w-16 {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .process-step .w-16::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .process-step.active .w-16::before {
+            opacity: 1;
+            animation: iconGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes iconGlow {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.05); }
+        }
+
+        /* Refined Active Step Effect */
+        .process-step.active {
+            transform: translateY(-3px);
+            transition: all 0.4s ease;
+        }
+
+        .process-step.active .w-16 {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Refined Hover Effects */
+        .process-step:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover .w-16 {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover h3 {
+            color: #22c55e;
+            transition: color 0.3s ease;
+        }
+
+        /* Simplified Connecting Lines */
+        .process-connection {
+            position: absolute;
+            top: 50%;
+            right: -50%;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.3), rgba(255,255,255,0.6));
+            opacity: 0;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: all 1s ease;
+        }
+
+        .process-step.animate .process-connection {
+            opacity: 0.4;
+            transform: scaleX(1);
+            transition-delay: 0.5s;
+        }
+
+        /* Refined Text Animation */
+        .process-step h3 {
+            transform: translateY(0);
+            opacity: 1;
+            transition: all 0.5s ease;
+        }
+
+        .process-step p {
+            transform: translateY(0);
+            opacity: 1;
+            transition: all 0.6s ease;
+        }
+
+        .process-step.animate h3 {
+            transform: translateY(0);
+            opacity: 1;
+            transition-delay: 0.2s;
+        }
+
+        .process-step.animate p {
+            transform: translateY(0);
+            opacity: 1;
+            transition-delay: 0.3s;
+        }
+
+        /* Dynamic Timeline Animations */
+        .timeline-container {
+            overflow: hidden;
+        }
+
+        /* Animated Pulses on Timeline */
+        .timeline-pulse {
+            position: absolute;
+            top: -2px;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, rgba(255,255,255,0.9), rgba(34,197,94,0.6));
+            border-radius: 50%;
+            animation: timelinePulse 4s ease-in-out infinite;
+        }
+
+        .pulse-1 {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .pulse-2 {
+            left: 50%;
+            animation-delay: 1.3s;
+        }
+
+        .pulse-3 {
+            left: 80%;
+            animation-delay: 2.6s;
+        }
+
+        @keyframes timelinePulse {
+            0%, 100% {
+                transform: scale(0.8);
+                opacity: 0.4;
+            }
+            50% {
+                transform: scale(1.5);
+                opacity: 1;
+                box-shadow: 0 0 20px rgba(34,197,94,0.6);
+            }
+        }
+
+        /* Flowing Data Particles */
+        .data-particle {
+            position: absolute;
+            top: -1px;
+            width: 3px;
+            height: 3px;
+            background: linear-gradient(45deg, #fbbf24, #3b82f6);
+            border-radius: 50%;
+            animation: dataFlow 6s linear infinite;
+        }
+
+        .particle-1 {
+            animation-delay: 0s;
+        }
+
+        .particle-2 {
+            animation-delay: 1.5s;
+        }
+
+        .particle-3 {
+            animation-delay: 3s;
+        }
+
+        .particle-4 {
+            animation-delay: 4.5s;
+        }
+
+        @keyframes dataFlow {
+            0% {
+                left: -10px;
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            10% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            90% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                left: calc(100% + 10px);
+                opacity: 0;
+                transform: scale(0.5);
+            }
+        }
+
+        /* Mobile Timeline Animations */
+        .mobile-data-flow {
+            position: absolute;
+            left: -1px;
+            width: 3px;
+            height: 8px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(34,197,94,0.6));
+            border-radius: 50%;
+            animation: mobileDataFlow 5s ease-in-out infinite;
+        }
+
+        .flow-1 {
+            animation-delay: 0s;
+        }
+
+        .flow-2 {
+            animation-delay: 1.6s;
+        }
+
+        .flow-3 {
+            animation-delay: 3.2s;
+        }
+
+        @keyframes mobileDataFlow {
+            0% {
+                top: -10px;
+                opacity: 0;
+                transform: scaleY(0.5);
+            }
+            10% {
+                opacity: 1;
+                transform: scaleY(1);
+            }
+            90% {
+                opacity: 1;
+                transform: scaleY(1);
+            }
+            100% {
+                top: calc(100% + 10px);
+                opacity: 0;
+                transform: scaleY(0.5);
+            }
+        }
+
+        /* Enhanced Progress Bar with Glow */
+        .process-progress {
+            transition: width 2s ease-out;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(34,197,94,0.3);
+        }
+
+        .process-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: progressShimmer 3s ease-in-out infinite;
+        }
+
+        .process-progress::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            background: linear-gradient(90deg, 
+                rgba(251,191,36,0.3), 
+                rgba(59,130,246,0.3), 
+                rgba(147,51,234,0.3), 
+                rgba(239,68,68,0.3), 
+                rgba(34,197,94,0.3)
+            );
+            border-radius: inherit;
+            animation: progressGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes progressGlow {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        /* Parallax Effects for Process Section */
+        .process-parallax-container {
+            perspective: 1000px;
+        }
+
+        .parallax-layer {
+            will-change: transform;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border: 3px solid rgba(34, 197, 94, 0.6);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(34, 197, 94, 0.1), rgba(59, 130, 246, 0.1));
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.3);
+            animation: parallaxFloat 8s ease-in-out infinite;
+        }
+
+        .elem-1 {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+            animation-duration: 6s;
+        }
+
+        .elem-2 {
+            top: 20%;
+            right: 10%;
+            animation-delay: 2s;
+            animation-duration: 8s;
+        }
+
+        .elem-3 {
+            top: 60%;
+            left: 15%;
+            animation-delay: 1s;
+            animation-duration: 7s;
+        }
+
+        .elem-4 {
+            top: 70%;
+            right: 20%;
+            animation-delay: 3s;
+            animation-duration: 9s;
+        }
+
+        .elem-5 {
+            top: 40%;
+            left: 50%;
+            animation-delay: 1.5s;
+            animation-duration: 6.5s;
+        }
+
+        @keyframes parallaxFloat {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translateY(-20px) rotate(90deg);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-10px) rotate(180deg);
+                opacity: 0.4;
+            }
+            75% {
+                transform: translateY(-30px) rotate(270deg);
+                opacity: 0.7;
+            }
+        }
+
+        /* Data Streams */
+        .data-stream {
+            display: none; /* REMOVED VERTICAL LINES */
+        }
+        
+        /* 3D Team Carousel Styles */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        
+        .team-3d-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .team-card-3d {
+            position: absolute;
+            width: 300px;
+            height: 400px;
+            transition: all 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        
+        .team-card-3d.active {
+            z-index: 10;
+        }
+        
+        .team-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .team-card-3d:hover .team-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .team-card-front,
+        .team-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .team-card-back {
+            transform: rotateY(180deg);
+        }
+        
+        /* Floating Orbs */
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: float-orb 6s ease-in-out infinite;
+        }
+        
+        .orb-1 {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #10b981, #059669);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .orb-2 {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #16a34a, #15803d);
+            top: 20%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+        
+        .orb-3 {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(45deg, #22c55e, #16a34a);
+            bottom: 15%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        .orb-4 {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, #10b981, #059669);
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+        
+        @keyframes float-orb {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-20px) rotate(120deg);
+            }
+            66% {
+                transform: translateY(10px) rotate(240deg);
+            }
+        }
+        
+        /* Navigation Buttons */
+        .team-nav-3d {
+            transition: all 0.3s ease;
+        }
+        
+        .team-nav-3d.active div {
+            background: linear-gradient(45deg, #10b981, #059669);
+            transform: scale(1.1);
+        }
+        
+        .team-nav-3d:not(.active) div {
+            background: #4b5563;
+        }
+        
+        .team-nav-3d:hover div {
+            transform: scale(1.15);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .team-card-3d {
+                width: 280px;
+                height: 380px;
+            }
+            
+            .team-3d-container {
+                height: 400px !important;
+            }
+            
+            .floating-orb {
+                display: none;
+            }
+        }
+
+        .stream-1 {
+            left: 20%;
+            animation-delay: 0s;
+        }
+
+        .stream-2 {
+            left: 50%;
+            animation-delay: 3s;
+        }
+
+        .stream-3 {
+            left: 80%;
+            animation-delay: 6s;
+        }
+
+        @keyframes dataStreamFlow {
+            0% {
+                transform: translateY(-100%) scaleY(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(-50%) scaleY(1);
+            }
+            90% {
+                opacity: 1;
+                transform: translateY(50%) scaleY(1);
+            }
+            100% {
+                transform: translateY(100%) scaleY(0);
+                opacity: 0;
+            }
+        }
+
+        /* Inner Glow for Floating Elements */
+        .inner-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(34, 197, 94, 0.8), transparent);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: innerPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes innerPulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.5);
+                opacity: 1;
+            }
+        }
+
+        /* Geometric Shapes */
+        .geometric-shape {
+            position: absolute;
+            border: 2px solid rgba(59, 130, 246, 0.4);
+            animation: geometricFloat 12s linear infinite;
+        }
+
+        .shape-1 {
+            top: 15%;
+            right: 15%;
+            width: 40px;
+            height: 40px;
+            transform: rotate(45deg);
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            top: 65%;
+            left: 10%;
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 35px solid rgba(147, 51, 234, 0.4);
+            border-radius: 0;
+            animation-delay: 4s;
+        }
+
+        .shape-3 {
+            top: 45%;
+            right: 25%;
+            width: 50px;
+            height: 30px;
+            border-radius: 50px;
+            animation-delay: 8s;
+        }
+
+        @keyframes geometricFloat {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translateY(-40px) rotate(90deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+                opacity: 0.5;
+            }
+            75% {
+                transform: translateY(-60px) rotate(270deg);
+                opacity: 0.8;
+            }
+        }
+
+        /* Process Steps Parallax Enhancement */
+        .process-step {
+            will-change: transform;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Timeline Hover Effects */
+        .process-progress {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .process-progress:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(34, 197, 94, 0.6), 0 0 100px rgba(59, 130, 246, 0.4);
+            filter: brightness(1.3);
+        }
+
+        .process-progress:hover .timeline-pulse {
+            animation-duration: 1s;
+            transform: scale(1.5);
+        }
+
+        .process-progress:hover .data-particle {
+            animation-duration: 1.5s;
+            opacity: 1;
+        }
+
+        /* Interactive Timeline Glow */
+        .timeline-interactive-glow {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: radial-gradient(ellipse, rgba(34, 197, 94, 0.3), transparent 70%);
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .process-progress:hover .timeline-interactive-glow {
+            opacity: 1;
+        }
+
+        /* Step Hover Enhancement */
+        .process-step {
+            transition: all 0.3s ease;
+        }
+
+        .process-progress:hover ~ .grid .process-step {
+            transform: translateY(-10px) scale(1.05);
+            filter: brightness(1.2);
+        }
+
+        .process-progress:hover ~ .grid .process-step .step-icon {
+            animation: hoverBounce 0.6s ease infinite alternate;
+        }
+
+        @keyframes hoverBounce {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-5px) scale(1.1); }
+        }
+
+        /* Mobile Timeline Hover */
+        .mobile-timeline-line {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .mobile-timeline-line:hover {
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.5);
+            filter: brightness(1.2);
+        }
+
+        .mobile-timeline-line:hover .mobile-data-flow {
+            animation-duration: 1s;
+            opacity: 1;
+        }
+        
+        /* Counter value animation */
+        .counter-value {
+            display: inline-block;
+            min-width: 40px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl font-bold text-white">
+                        <span class="text-green-600">Procesa</span> Solutions
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#inicio" class="text-white hover:text-green-600 transition-colors duration-300">Inicio</a>
+                        <a href="#servicios" class="text-white hover:text-green-600 transition-colors duration-300">Servicios</a>
+                        <a href="#proceso" class="text-white hover:text-green-600 transition-colors duration-300">Proceso</a>
+                        <a href="#equipo" class="text-white hover:text-green-600 transition-colors duration-300">Equipo</a>
+                        <a href="#contacto" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors duration-300">Contacto</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-white hover:text-green-600 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden hidden navbar-blur">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#inicio" class="block px-3 py-2 text-white hover:text-green-600 transition-colors duration-300">Inicio</a>
+                <a href="#servicios" class="block px-3 py-2 text-white hover:text-green-600 transition-colors duration-300">Servicios</a>
+                <a href="#proceso" class="block px-3 py-2 text-white hover:text-green-600 transition-colors duration-300">Proceso</a>
+                <a href="#equipo" class="block px-3 py-2 text-white hover:text-green-600 transition-colors duration-300">Equipo</a>
+                <a href="#contacto" class="block px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors duration-300">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-bg min-h-screen flex items-center relative overflow-hidden pt-24 md:pt-0">
+        <!-- Enhanced Parallax Background -->
+        <div class="parallax-bg absolute inset-0 opacity-20">
+            <!-- Additional Floating Elements Layer 1 (Very Slow) -->
+            <div class="parallax-element absolute top-10 left-5 w-2 h-2 bg-green-400/30 rounded-full animate-pulse" data-speed="0.1"></div>
+            <div class="parallax-element absolute top-32 right-8 w-3 h-3 bg-blue-400/25 rounded-full animate-pulse" data-speed="0.15"></div>
+            <div class="parallax-element absolute bottom-20 left-12 w-4 h-4 bg-purple-400/20 rounded-full animate-pulse" data-speed="0.2"></div>
+            <div class="parallax-element absolute top-60 right-16 w-2 h-2 bg-cyan-400/35 rounded-full animate-pulse" data-speed="0.12"></div>
+            <div class="parallax-element absolute bottom-40 left-20 w-3 h-3 bg-pink-400/25 rounded-full animate-pulse" data-speed="0.18"></div>
+            <div class="parallax-element absolute top-80 right-24 w-5 h-5 bg-yellow-400/20 rounded-full animate-pulse" data-speed="0.14"></div>
+            <div class="parallax-element absolute bottom-60 left-28 w-2 h-2 bg-indigo-400/30 rounded-full animate-pulse" data-speed="0.16"></div>
+            
+            <!-- Geometric Shapes Layer 2 (Slow) -->
+            <div class="parallax-element absolute top-24 left-1/4 w-1 h-6 bg-gradient-to-b from-green-400/15 to-transparent rotate-12" data-speed="0.3"></div>
+            <div class="parallax-element absolute bottom-32 right-1/4 w-4 h-1 bg-gradient-to-r from-blue-400/15 to-transparent -rotate-12" data-speed="0.35"></div>
+            <div class="parallax-element absolute top-1/3 left-1/6 w-2 h-4 bg-gradient-to-b from-purple-400/15 to-transparent rotate-45" data-speed="0.28"></div>
+            <div class="parallax-element absolute bottom-1/3 right-1/6 w-6 h-1 bg-gradient-to-r from-cyan-400/15 to-transparent -rotate-30" data-speed="0.32"></div>
+            <div class="parallax-element absolute top-2/3 left-1/5 w-1 h-8 bg-gradient-to-b from-pink-400/15 to-transparent rotate-60" data-speed="0.25"></div>
+            <div class="parallax-element absolute bottom-2/3 right-1/5 w-5 h-1 bg-gradient-to-r from-yellow-400/15 to-transparent -rotate-45" data-speed="0.38"></div>
+            
+            <!-- Medium Speed Elements Layer 3 -->
+            <div class="parallax-element absolute top-16 left-1/3 w-1 h-1 bg-green-400/40 rounded-full animate-ping" data-speed="0.5"></div>
+            <div class="parallax-element absolute bottom-16 right-1/3 w-1 h-1 bg-blue-400/40 rounded-full animate-ping" data-speed="0.55"></div>
+            <div class="parallax-element absolute top-48 left-2/3 w-1 h-1 bg-purple-400/40 rounded-full animate-ping" data-speed="0.45"></div>
+            <div class="parallax-element absolute bottom-48 right-2/3 w-1 h-1 bg-cyan-400/40 rounded-full animate-ping" data-speed="0.52"></div>
+            <div class="parallax-element absolute top-72 left-1/2 w-1 h-1 bg-pink-400/40 rounded-full animate-ping" data-speed="0.48"></div>
+            <div class="parallax-element absolute bottom-72 right-1/2 w-1 h-1 bg-yellow-400/40 rounded-full animate-ping" data-speed="0.58"></div>
+            
+            <!-- Fast Elements Layer 4 -->
+            <div class="parallax-element absolute top-8 left-3/4 w-1 h-1 bg-green-400/50 rounded-full animate-ping" data-speed="0.8"></div>
+            <div class="parallax-element absolute bottom-8 right-3/4 w-1 h-1 bg-blue-400/50 rounded-full animate-ping" data-speed="0.85"></div>
+            <div class="parallax-element absolute top-40 left-4/5 w-1 h-1 bg-purple-400/50 rounded-full animate-ping" data-speed="0.75"></div>
+            <div class="parallax-element absolute bottom-40 right-4/5 w-1 h-1 bg-cyan-400/50 rounded-full animate-ping" data-speed="0.82"></div>
+            <div class="parallax-element absolute top-64 left-1/5 w-1 h-1 bg-pink-400/50 rounded-full animate-ping" data-speed="0.78"></div>
+            <div class="parallax-element absolute bottom-64 right-1/5 w-1 h-1 bg-yellow-400/50 rounded-full animate-ping" data-speed="0.88"></div>
+            
+            <!-- Very Fast Elements Layer 5 -->
+            <div class="parallax-element absolute top-12 left-1/8 w-1 h-1 bg-green-400/60 rounded-full animate-ping" data-speed="1.2"></div>
+            <div class="parallax-element absolute bottom-12 right-1/8 w-1 h-1 bg-blue-400/60 rounded-full animate-ping" data-speed="1.25"></div>
+            <div class="parallax-element absolute top-36 left-7/8 w-1 h-1 bg-purple-400/60 rounded-full animate-ping" data-speed="1.15"></div>
+            <div class="parallax-element absolute bottom-36 right-7/8 w-1 h-1 bg-cyan-400/60 rounded-full animate-ping" data-speed="1.22"></div>
+            <div class="parallax-element absolute top-56 left-3/8 w-1 h-1 bg-pink-400/60 rounded-full animate-ping" data-speed="1.18"></div>
+            <div class="parallax-element absolute bottom-56 right-3/8 w-1 h-1 bg-yellow-400/60 rounded-full animate-ping" data-speed="1.28"></div>
+            
+            <!-- Complex Geometric Patterns -->
+            <div class="parallax-element absolute top-20 right-1/8 opacity-8" data-speed="0.4">
+                <svg width="25" height="25" viewBox="0 0 25 25">
+                    <polygon points="12.5,2 22,8 22,17 12.5,23 3,17 3,8" fill="none" stroke="currentColor" stroke-width="0.5" class="text-green-400">
+                        <animate attributeName="stroke-opacity" values="0.1;0.5;0.1" dur="6s" repeatCount="indefinite"/>
+                        <animateTransform attributeName="transform" type="rotate" values="0 12.5 12.5;360 12.5 12.5" dur="20s" repeatCount="indefinite"/>
+                    </polygon>
+                </svg>
+            </div>
+            <div class="parallax-element absolute bottom-20 left-1/8 opacity-8" data-speed="0.6">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                    <polygon points="10,2 18,6 18,14 10,18 2,14 2,6" fill="none" stroke="currentColor" stroke-width="0.5" class="text-blue-400">
+                        <animate attributeName="stroke-opacity" values="0.1;0.5;0.1" dur="4s" repeatCount="indefinite"/>
+                        <animateTransform attributeName="transform" type="rotate" values="360 10 10;0 10 10" dur="15s" repeatCount="indefinite"/>
+                    </polygon>
+                </svg>
+            </div>
+            <div class="parallax-element absolute top-1/2 left-1/8 opacity-8" data-speed="0.3">
+                <svg width="30" height="30" viewBox="0 0 30 30">
+                    <polygon points="15,2 26,8 26,22 15,28 4,22 4,8" fill="none" stroke="currentColor" stroke-width="0.5" class="text-purple-400">
+                        <animate attributeName="stroke-opacity" values="0.1;0.5;0.1" dur="8s" repeatCount="indefinite"/>
+                        <animateTransform attributeName="transform" type="rotate" values="0 15 15;360 15 15" dur="25s" repeatCount="indefinite"/>
+                    </polygon>
+                </svg>
+            </div>
+            
+            <!-- Circuit Patterns -->
+            <div class="parallax-element absolute top-1/4 left-1/12 opacity-12" data-speed="0.35">
+                <svg width="80" height="15" viewBox="0 0 80 15">
+                    <path d="M0,7 L12,7 L12,3 L25,3 L25,11 L40,11 L40,7 L55,7 L55,4 L70,4 L70,10 L80,10" fill="none" stroke="currentColor" stroke-width="0.5" class="text-cyan-400">
+                        <animate attributeName="stroke-dasharray" values="0,120;60,60;120,0" dur="8s" repeatCount="indefinite"/>
+                    </path>
+                    <circle cx="12" cy="7" r="1" fill="currentColor" class="text-cyan-400" opacity="0.7">
+                        <animate attributeName="opacity" values="0.3;0.9;0.3" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="25" cy="3" r="1" fill="currentColor" class="text-cyan-400" opacity="0.7">
+                        <animate attributeName="opacity" values="0.3;0.9;0.3" dur="2.5s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="40" cy="11" r="1" fill="currentColor" class="text-cyan-400" opacity="0.7">
+                        <animate attributeName="opacity" values="0.3;0.9;0.3" dur="1.8s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="55" cy="7" r="1" fill="currentColor" class="text-cyan-400" opacity="0.7">
+                        <animate attributeName="opacity" values="0.3;0.9;0.3" dur="2.2s" repeatCount="indefinite"/>
+                    </circle>
+                </svg>
+            </div>
+            <div class="parallax-element absolute bottom-1/4 right-1/12 opacity-12" data-speed="0.55">
+                <svg width="70" height="20" viewBox="0 0 70 20">
+                    <path d="M0,10 L15,10 L15,5 L30,5 L30,15 L45,15 L45,8 L70,8" fill="none" stroke="currentColor" stroke-width="0.5" class="text-green-400">
+                        <animate attributeName="stroke-dasharray" values="0,100;50,50;100,0" dur="6s" repeatCount="indefinite"/>
+                    </path>
+                    <rect x="13" y="8" width="4" height="4" fill="none" stroke="currentColor" stroke-width="0.5" class="text-green-400" opacity="0.6">
+                        <animate attributeName="stroke-opacity" values="0.2;0.8;0.2" dur="3s" repeatCount="indefinite"/>
+                    </rect>
+                    <rect x="28" y="3" width="4" height="4" fill="none" stroke="currentColor" stroke-width="0.5" class="text-green-400" opacity="0.6">
+                        <animate attributeName="stroke-opacity" values="0.2;0.8;0.2" dur="2.5s" repeatCount="indefinite"/>
+                    </rect>
+                    <rect x="43" y="13" width="4" height="4" fill="none" stroke="currentColor" stroke-width="0.5" class="text-green-400" opacity="0.6">
+                        <animate attributeName="stroke-opacity" values="0.2;0.8;0.2" dur="3.5s" repeatCount="indefinite"/>
+                    </rect>
+                </svg>
+            </div>
+            
+            <!-- Data Flow Streams -->
+            <div class="parallax-element absolute top-1/3 left-0 w-full h-1 opacity-15" data-speed="0.7">
+                <svg width="100%" height="4" viewBox="0 0 1200 4">
+                    <path d="M0,2 Q300,0 600,2 T1200,2" fill="none" stroke="currentColor" stroke-width="0.5" class="text-pink-400">
+                        <animate attributeName="stroke-dasharray" values="0,50;25,25;50,0" dur="4s" repeatCount="indefinite"/>
+                    </path>
+                </svg>
+            </div>
+            <div class="parallax-element absolute bottom-1/3 left-0 w-full h-1 opacity-15" data-speed="0.4">
+                <svg width="100%" height="4" viewBox="0 0 1200 4">
+                    <path d="M0,2 Q400,4 800,2 T1200,2" fill="none" stroke="currentColor" stroke-width="0.5" class="text-yellow-400">
+                        <animate attributeName="stroke-dasharray" values="50,0;25,25;0,50" dur="5s" repeatCount="indefinite"/>
+                    </path>
+                </svg>
+            </div>
+            <svg class="w-full h-full object-cover" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+                <!-- Data Network Background -->
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#16a34a" stroke-width="0.5" opacity="0.3"/>
+                    </pattern>
+                    <linearGradient id="nodeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#16a34a;stop-opacity:0.8" />
+                        <stop offset="100%" style="stop-color:#22c55e;stop-opacity:0.4" />
+                    </linearGradient>
+                </defs>
+                
+                <!-- Grid Background -->
+                <rect width="100%" height="100%" fill="url(#grid)" />
+                
+                <!-- Data Nodes -->
+                <circle cx="150" cy="200" r="8" fill="url(#nodeGradient)" class="parallax-node">
+                    <animate attributeName="r" values="8;12;8" dur="3s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="300" cy="150" r="6" fill="url(#nodeGradient)" class="parallax-node">
+                    <animate attributeName="r" values="6;10;6" dur="2.5s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="450" cy="250" r="10" fill="url(#nodeGradient)" class="parallax-node">
+                    <animate attributeName="r" values="10;14;10" dur="3.5s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="600" cy="180" r="7" fill="url(#nodeGradient)" class="parallax-node">
+                    <animate attributeName="r" values="7;11;7" dur="2.8s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="750" cy="220" r="9" fill="url(#nodeGradient)" class="parallax-node">
+                    <animate attributeName="r" values="9;13;9" dur="3.2s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="900" cy="160" r="8" fill="url(#nodeGradient)" class="parallax-node">
+                    <animate attributeName="r" values="8;12;8" dur="2.7s" repeatCount="indefinite"/>
+                </circle>
+                
+                <!-- Connection Lines -->
+                <line x1="150" y1="200" x2="300" y2="150" stroke="#16a34a" stroke-width="1" opacity="0.4" class="parallax-line">
+                    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="4s" repeatCount="indefinite"/>
+                </line>
+                <line x1="300" y1="150" x2="450" y2="250" stroke="#16a34a" stroke-width="1" opacity="0.4" class="parallax-line">
+                    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3.5s" repeatCount="indefinite"/>
+                </line>
+                <line x1="450" y1="250" x2="600" y2="180" stroke="#16a34a" stroke-width="1" opacity="0.4" class="parallax-line">
+                    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="4.2s" repeatCount="indefinite"/>
+                </line>
+                <line x1="600" y1="180" x2="750" y2="220" stroke="#16a34a" stroke-width="1" opacity="0.4" class="parallax-line">
+                    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3.8s" repeatCount="indefinite"/>
+                </line>
+                <line x1="750" y1="220" x2="900" y2="160" stroke="#16a34a" stroke-width="1" opacity="0.4" class="parallax-line">
+                    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3.3s" repeatCount="indefinite"/>
+                </line>
+                
+                <!-- Data Flow Particles -->
+                <circle cx="0" cy="175" r="3" fill="#22c55e" opacity="0.8">
+                    <animateMotion dur="8s" repeatCount="indefinite">
+                        <path d="M 0,175 Q 300,100 600,180 T 1200,160"/>
+                    </animateMotion>
+                    <animate attributeName="opacity" values="0;0.8;0" dur="8s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="0" cy="225" r="2" fill="#16a34a" opacity="0.6">
+                    <animateMotion dur="10s" repeatCount="indefinite">
+                        <path d="M 0,225 Q 400,150 800,200 T 1200,180"/>
+                    </animateMotion>
+                    <animate attributeName="opacity" values="0;0.6;0" dur="10s" repeatCount="indefinite"/>
+                </circle>
+                
+                <!-- Binary Code Background -->
+                <text x="50" y="400" font-family="monospace" font-size="12" fill="#16a34a" opacity="0.2" class="parallax-text">
+                    01001000 01100101 01101100 01101100 01101111
+                </text>
+                <text x="50" y="420" font-family="monospace" font-size="12" fill="#16a34a" opacity="0.2" class="parallax-text">
+                    01000100 01100001 01110100 01100001
+                </text>
+                <text x="50" y="440" font-family="monospace" font-size="12" fill="#16a34a" opacity="0.2" class="parallax-text">
+                    01000001 01101110 01100001 01101100 01111001 01110100 01101001 01100011 01110011
+                </text>
+            </svg>
+        </div>
+        
+        <!-- Data Particles Background -->
+        <div class="data-particles">
+            <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="particle" style="left: 20%; animation-delay: 1s;"></div>
+            <div class="particle" style="left: 30%; animation-delay: 2s;"></div>
+            <div class="particle" style="left: 40%; animation-delay: 0.5s;"></div>
+            <div class="particle" style="left: 50%; animation-delay: 1.5s;"></div>
+            <div class="particle" style="left: 60%; animation-delay: 2.5s;"></div>
+            <div class="particle" style="left: 70%; animation-delay: 0.8s;"></div>
+            <div class="particle" style="left: 80%; animation-delay: 1.8s;"></div>
+            <div class="particle" style="left: 90%; animation-delay: 2.8s;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Hero Content -->
+                <div class="text-white animate-fade-in pt-8 md:pt-0">
+                    <h1 class="text-3xl md:text-6xl font-bold mb-6 leading-tight">
+                        Transformamos
+                        <span class="text-green-600">Procesos</span>,
+                        Potenciamos
+                        <span class="text-green-600">Resultados</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-8 text-gray-300 leading-relaxed">
+                        Ayudamos a empresas a crecer ordenando su operación, mejorando la calidad de su información 
+                        y tomando decisiones basadas en datos.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contacto" class="bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-green-700 transition-all duration-300 transform hover:scale-105 text-center">
+                            Solicitar Demo
+                        </a>
+                        <a href="#servicios" class="border-2 border-green-600 text-green-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-green-600 hover:text-white transition-all duration-300 text-center">
+                            Ver Servicios
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Hero Visual -->
+                <div class="relative animate-slide-up">
+                    <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl p-8 border border-white border-opacity-20 dashboard-container">
+                        <!-- Mock Dashboard -->
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-white text-lg font-semibold">Dashboard Analytics</h3>
+                                <div class="flex items-center space-x-4">
+                                    <div class="flex space-x-2">
+                                        <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                                        <div class="w-3 h-3 bg-yellow-500 rounded-full animate-pulse" style="animation-delay: 0.5s;"></div>
+                                        <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+                                    </div>
+                                    <div class="text-xs text-gray-300 live-indicator">
+                                        <span class="inline-block w-2 h-2 bg-green-500 rounded-full mr-1 animate-pulse"></span>
+                                        LIVE
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Chart bars with animation -->
+                            <div class="flex items-end justify-between space-x-2 h-32 chart-container">
+                                <div class="chart-bar bg-gradient-to-t from-green-700 to-green-500 w-8 rounded-t shadow-lg transition-all duration-500 ease-out" data-height="75" style="height: 0%;"></div>
+                                <div class="chart-bar bg-gradient-to-t from-green-700 to-green-500 w-8 rounded-t shadow-lg transition-all duration-500 ease-out" data-height="90" style="height: 0%;"></div>
+                                <div class="chart-bar bg-gradient-to-t from-green-700 to-green-500 w-8 rounded-t shadow-lg transition-all duration-500 ease-out" data-height="65" style="height: 0%;"></div>
+                                <div class="chart-bar bg-gradient-to-t from-green-700 to-green-500 w-8 rounded-t shadow-lg transition-all duration-500 ease-out" data-height="85" style="height: 0%;"></div>
+                                <div class="chart-bar bg-gradient-to-t from-green-700 to-green-500 w-8 rounded-t shadow-lg transition-all duration-500 ease-out" data-height="70" style="height: 0%;"></div>
+                                <div class="chart-bar bg-gradient-to-t from-green-700 to-green-500 w-8 rounded-t shadow-lg transition-all duration-500 ease-out" data-height="80" style="height: 0%;"></div>
+                                <div class="chart-bar bg-gradient-to-t from-green-700 to-green-500 w-8 rounded-t shadow-lg transition-all duration-500 ease-out" data-height="95" style="height: 0%;"></div>
+                            </div>
+                            
+                            <!-- Chart labels -->
+                            <div class="flex justify-between text-xs text-gray-400 px-1">
+                                <span>Ene</span>
+                                <span>Feb</span>
+                                <span>Mar</span>
+                                <span>Abr</span>
+                                <span>May</span>
+                                <span>Jun</span>
+                                <span>Jul</span>
+                            </div>
+                            
+                            <!-- Metrics with animated numbers -->
+                            <div class="grid grid-cols-2 gap-4 mt-6">
+                                <div class="bg-white bg-opacity-10 rounded-lg p-4 metric-card">
+                                    <div class="text-green-400 text-2xl font-bold">
+                                        <span class="animated-number" data-target="250">0</span>%
+                                    </div>
+                                    <div class="text-white text-sm">ROI Promedio</div>
+                                    <div class="w-full bg-gray-600 rounded-full h-1 mt-2">
+                                        <div class="bg-green-400 h-1 rounded-full progress-bar" data-width="85" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                                <div class="bg-white bg-opacity-10 rounded-lg p-4 metric-card">
+                                    <div class="text-green-400 text-2xl font-bold">
+                                        <span class="animated-number" data-target="99.9">0</span>%
+                                    </div>
+                                    <div class="text-white text-sm">Precisión</div>
+                                    <div class="w-full bg-gray-600 rounded-full h-1 mt-2">
+                                        <div class="bg-green-400 h-1 rounded-full progress-bar" data-width="99" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Data flow indicator -->
+                            <div class="flex items-center justify-between text-xs text-gray-400 mt-4">
+                                <div class="flex items-center">
+                                    <div class="w-2 h-2 bg-blue-400 rounded-full mr-2 animate-ping"></div>
+                                    <span>Procesando datos...</span>
+                                </div>
+                                <div class="data-timestamp">
+                                    Actualizado: <span id="timestamp">--:--</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Analytics Counters -->
+                            <div class="mt-4 pt-4 border-t border-white border-opacity-20">
+                                <div class="grid grid-cols-3 gap-3 mb-3">
+                                    <div class="analytics-counter bg-white bg-opacity-5 rounded-lg p-3 text-center">
+                                        <div class="text-blue-400 text-lg font-bold">
+                                            <span class="counter-value" data-target="1247" data-suffix="">0</span>
+                                        </div>
+                                        <div class="text-xs text-gray-400 mt-1">Registros</div>
+                                        <div class="w-full bg-gray-600 rounded-full h-0.5 mt-1">
+                                            <div class="bg-blue-400 h-0.5 rounded-full counter-progress" data-width="78" style="width: 0%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="analytics-counter bg-white bg-opacity-5 rounded-lg p-3 text-center">
+                                        <div class="text-green-400 text-lg font-bold">
+                                            <span class="counter-value" data-target="89.3" data-suffix="%">0%</span>
+                                        </div>
+                                        <div class="text-xs text-gray-400 mt-1">Calidad</div>
+                                        <div class="w-full bg-gray-600 rounded-full h-0.5 mt-1">
+                                            <div class="bg-green-400 h-0.5 rounded-full counter-progress" data-width="89" style="width: 0%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="analytics-counter bg-white bg-opacity-5 rounded-lg p-3 text-center">
+                                        <div class="text-yellow-400 text-lg font-bold">
+                                            <span class="counter-value" data-target="156" data-suffix="">0</span>
+                                        </div>
+                                        <div class="text-xs text-gray-400 mt-1">Eventos</div>
+                                        <div class="w-full bg-gray-600 rounded-full h-0.5 mt-1">
+                                            <div class="bg-yellow-400 h-0.5 rounded-full counter-progress" data-width="65" style="width: 0%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Real-time activity feed -->
+                                <div class="mt-3 text-xs">
+                                    <div class="activity-feed space-y-1">
+                                        <div class="flex items-center text-gray-300 activity-item">
+                                            <div class="w-1 h-1 bg-green-400 rounded-full mr-2 animate-pulse"></div>
+                                            <span>Nuevo registro procesado</span>
+                                            <span class="ml-auto activity-time text-gray-400">hace 2s</span>
+                                        </div>
+                                        <div class="flex items-center text-gray-300 activity-item">
+                                            <div class="w-1 h-1 bg-blue-400 rounded-full mr-2 animate-pulse"></div>
+                                            <span>Validación completada</span>
+                                            <span class="ml-auto activity-time text-gray-400">hace 5s</span>
+                                        </div>
+                                        <div class="flex items-center text-gray-300 activity-item">
+                                            <div class="w-1 h-1 bg-yellow-400 rounded-full mr-2 animate-pulse"></div>
+                                            <span>Análisis en progreso</span>
+                                            <span class="ml-auto activity-time text-gray-400">hace 8s</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#beneficios" class="text-white hover:text-green-600 transition-colors duration-300">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="beneficios" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                    ¿Por qué nos <span class="text-green-600">eligen</span>?
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Nuestro equipo combina experiencia en analytics, procesos, IA Agéntica y tecnología aplicada al negocio. 
+                    Enfoque empresarial con implementación ágil y soluciones escalables.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Benefit 1 -->
+                <div class="text-center group card-hover bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-chart-line text-2xl service-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Escalabilidad Operativa</h3>
+                    <p class="text-gray-600">
+                        Transformamos procesos en operaciones escalables para que tu empresa pueda crecer sin colapsar.
+                    </p>
+                </div>
+                
+                <!-- Benefit 2 -->
+                <div class="text-center group card-hover bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-shield-check text-2xl service-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Calidad y Trazabilidad</h3>
+                    <p class="text-gray-600">
+                        Garantizamos la calidad de tus datos y trazamos el recorrido de cada información para total transparencia.
+                    </p>
+                </div>
+                
+                <!-- Benefit 3 -->
+                <div class="text-center group card-hover bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-eye text-2xl service-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">IA Agéntica y Control</h3>
+                    <p class="text-gray-600">
+                        Convertimos datos sueltos en decisiones inteligentes con IA Agéntica, visión completa y control automatizado de tu negocio.
+                    </p>
+                </div>
+                
+                <!-- Benefit 4 -->
+                <div class="text-center group card-hover bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-users text-2xl service-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Enfoque Empresarial</h3>
+                    <p class="text-gray-600">
+                        Equipo técnico con visión de negocio, experiencia multisectorial y soluciones modulares escalables.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="proceso" class="py-20 bg-slate-900 relative overflow-hidden process-parallax-container">
+        <!-- Parallax Background Layers -->
+        <div class="parallax-layer layer-1 absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0); background-size: 40px 40px;"></div>
+        </div>
+        
+        <!-- Floating Elements Layer -->
+        <div class="parallax-layer layer-2 absolute inset-0 opacity-30">
+            <div class="floating-element elem-1">
+                <div class="inner-glow"></div>
+            </div>
+            <div class="floating-element elem-2">
+                <div class="inner-glow"></div>
+            </div>
+            <div class="floating-element elem-3">
+                <div class="inner-glow"></div>
+            </div>
+            <div class="floating-element elem-4">
+                <div class="inner-glow"></div>
+            </div>
+            <div class="floating-element elem-5">
+                <div class="inner-glow"></div>
+            </div>
+            <!-- Additional geometric shapes -->
+            <div class="geometric-shape shape-1"></div>
+            <div class="geometric-shape shape-2"></div>
+            <div class="geometric-shape shape-3"></div>
+        </div>
+        
+        <!-- Data Streams Layer - REMOVED VERTICAL LINES -->
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Header -->
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center bg-white bg-opacity-15 backdrop-blur-sm border border-white border-opacity-30 rounded-full px-6 py-2 mb-6 shadow-lg">
+                    <i class="fas fa-route text-yellow-300 mr-2"></i>
+                    <span class="text-white font-semibold">Cómo Trabajamos</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                    Pasamos de la teoría a la <span class="text-green-400">acción</span>,<br>
+                    enfocándonos en el proceso <span class="text-green-400">end to end</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Nuestro enfoque integral garantiza resultados concretos desde el diagnóstico hasta la implementación completa.
+                </p>
+            </div>
+
+            <!-- Process Steps -->
+            <div class="relative">
+                <!-- Progress Line -->
+                <div class="absolute top-16 left-0 right-0 h-2 bg-gray-700 rounded-full timeline-container shadow-lg cursor-pointer group">
+                    <div class="process-progress h-full bg-gradient-to-r from-green-500 to-green-600 rounded-full" style="width: 100%;">
+                        <!-- Interactive Glow Effect -->
+                        <div class="timeline-interactive-glow"></div>
+                    </div>
+                    
+                    <!-- Interactive Hover Dots -->
+                    <div class="timeline-hover-dot absolute top-1/2 transform -translate-y-1/2 w-3 h-3 bg-green-500 rounded-full shadow-lg border border-white opacity-0 transition-all duration-300 hover:scale-150 hover:opacity-100" style="left: 0%;" data-step="0"></div>
+                    <div class="timeline-hover-dot absolute top-1/2 transform -translate-y-1/2 w-3 h-3 bg-green-500 rounded-full shadow-lg border border-white opacity-0 transition-all duration-300 hover:scale-150 hover:opacity-100" style="left: 25%;" data-step="1"></div>
+                    <div class="timeline-hover-dot absolute top-1/2 transform -translate-y-1/2 w-3 h-3 bg-green-500 rounded-full shadow-lg border border-white opacity-0 transition-all duration-300 hover:scale-150 hover:opacity-100" style="left: 50%;" data-step="2"></div>
+                    <div class="timeline-hover-dot absolute top-1/2 transform -translate-y-1/2 w-3 h-3 bg-green-500 rounded-full shadow-lg border border-white opacity-0 transition-all duration-300 hover:scale-150 hover:opacity-100" style="left: 75%;" data-step="3"></div>
+                    <div class="timeline-hover-dot absolute top-1/2 transform -translate-y-1/2 w-3 h-3 bg-green-500 rounded-full shadow-lg border border-white opacity-0 transition-all duration-300 hover:scale-150 hover:opacity-100" style="left: 100%;" data-step="4"></div>
+                    
+                    <!-- Next Step Preview Tooltip -->
+                    <div class="next-step-preview absolute -top-24 left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-2xl p-4 opacity-0 pointer-events-none transition-all duration-300 group-hover:opacity-100 group-hover:-translate-y-2 z-30 min-w-72 border border-gray-200">
+                        <div class="text-center">
+                            <div class="next-step-icon w-10 h-10 mx-auto mb-3 rounded-full flex items-center justify-center bg-gradient-to-r from-green-400 to-blue-500">
+                                <i class="fas fa-arrow-right text-white text-sm"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2 next-step-title">Siguiente: Proponemos</h4>
+                            <p class="text-sm text-gray-600 next-step-description">Diseñamos la solución perfecta adaptada a las necesidades específicas de tu negocio</p>
+                            <div class="mt-3 flex items-center justify-center space-x-2">
+                                <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                                <span class="text-xs text-gray-500">Proceso en curso</span>
+                            </div>
+                        </div>
+                        <!-- Tooltip arrow -->
+                        <div class="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-6 border-r-6 border-t-6 border-transparent border-t-white"></div>
+                    </div>
+                    
+                    <!-- Animated Data Pulses -->
+                    <div class="timeline-pulse pulse-1"></div>
+                    <div class="timeline-pulse pulse-2"></div>
+                    <div class="timeline-pulse pulse-3"></div>
+                    
+                    <!-- Flowing Data Particles -->
+                    <div class="data-particle particle-1"></div>
+                    <div class="data-particle particle-2"></div>
+                    <div class="data-particle particle-3"></div>
+                    <div class="data-particle particle-4"></div>
+                </div>
+
+                <!-- Steps Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-4 relative z-20">
+                    <!-- Mobile Timeline Line -->
+                    <div class="absolute left-8 top-8 bottom-8 w-2 bg-gradient-to-b from-green-500 to-green-600 rounded-full md:hidden mobile-timeline-line shadow-lg" style="opacity: 1;">
+                        <!-- Mobile Data Flow -->
+                        <div class="mobile-data-flow flow-1"></div>
+                        <div class="mobile-data-flow flow-2"></div>
+                        <div class="mobile-data-flow flow-3"></div>
+                    </div>
+                    
+                    <!-- Step 1: Diagnosticamos -->
+                    <div class="process-step group" data-step="1">
+                        <div class="flex items-start md:block md:text-center">
+                            <!-- Mobile Layout -->
+                            <div class="flex-shrink-0 relative mr-6 md:mr-0 md:mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg md:mx-auto md:mb-4">
+                                    <i class="fas fa-search text-white text-xl"></i>
+                                </div>
+                                <div class="absolute -top-2 -right-2 w-6 h-6 bg-white rounded-full flex items-center justify-center shadow-md">
+                                    <span class="text-slate-900 font-bold text-sm">1</span>
+                                </div>
+                                <div class="process-connection hidden lg:block"></div>
+                            </div>
+                            <!-- Content -->
+                            <div class="flex-1 md:text-center">
+                                <h3 class="text-xl font-bold text-white mb-3">DIAGNOSTICAMOS</h3>
+                                <p class="text-gray-300 text-sm leading-relaxed">
+                                    Identificamos procesos, puntos de dolor y oportunidades.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Proponemos -->
+                    <div class="process-step group" data-step="2">
+                        <div class="flex items-start md:block md:text-center">
+                            <!-- Mobile Layout -->
+                            <div class="flex-shrink-0 relative mr-6 md:mr-0 md:mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg md:mx-auto md:mb-4">
+                                    <i class="fas fa-lightbulb text-white text-xl"></i>
+                                </div>
+                                <div class="absolute -top-2 -right-2 w-6 h-6 bg-white rounded-full flex items-center justify-center shadow-md">
+                                    <span class="text-slate-900 font-bold text-sm">2</span>
+                                </div>
+                                <div class="process-connection hidden lg:block"></div>
+                            </div>
+                            <!-- Content -->
+                            <div class="flex-1 md:text-center">
+                                <h3 class="text-xl font-bold text-white mb-3">PROPONEMOS</h3>
+                                <p class="text-gray-300 text-sm leading-relaxed">
+                                    Presentamos alternativas con costos, ventajas y desventajas, ajustadas a la situación del cliente.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Desarrollamos -->
+                    <div class="process-step group" data-step="3">
+                        <div class="flex items-start md:block md:text-center">
+                            <!-- Mobile Layout -->
+                            <div class="flex-shrink-0 relative mr-6 md:mr-0 md:mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg md:mx-auto md:mb-4">
+                                    <i class="fas fa-code text-white text-xl"></i>
+                                </div>
+                                <div class="absolute -top-2 -right-2 w-6 h-6 bg-white rounded-full flex items-center justify-center shadow-md">
+                                    <span class="text-slate-900 font-bold text-sm">3</span>
+                                </div>
+                                <div class="process-connection hidden lg:block"></div>
+                            </div>
+                            <!-- Content -->
+                            <div class="flex-1 md:text-center">
+                                <h3 class="text-xl font-bold text-white mb-3">DESARROLLAMOS</h3>
+                                <p class="text-gray-300 text-sm leading-relaxed">
+                                    Construimos la solución priorizando escalabilidad, calidad y eficiencia.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Testeamos -->
+                    <div class="process-step group" data-step="4">
+                        <div class="flex items-start md:block md:text-center">
+                            <!-- Mobile Layout -->
+                            <div class="flex-shrink-0 relative mr-6 md:mr-0 md:mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg md:mx-auto md:mb-4">
+                                    <i class="fas fa-vial text-white text-xl"></i>
+                                </div>
+                                <div class="absolute -top-2 -right-2 w-6 h-6 bg-white rounded-full flex items-center justify-center shadow-md">
+                                    <span class="text-slate-900 font-bold text-sm">4</span>
+                                </div>
+                                <div class="process-connection hidden lg:block"></div>
+                            </div>
+                            <!-- Content -->
+                            <div class="flex-1 md:text-center">
+                                <h3 class="text-xl font-bold text-white mb-3">TESTEAMOS</h3>
+                                <p class="text-gray-300 text-sm leading-relaxed">
+                                    Probamos la solución en entornos controlados para validar su funcionalidad y reducir riesgos.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Implementamos -->
+                    <div class="process-step group" data-step="5">
+                        <div class="flex items-start md:block md:text-center">
+                            <!-- Mobile Layout -->
+                            <div class="flex-shrink-0 relative mr-6 md:mr-0 md:mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg md:mx-auto md:mb-4">
+                                    <i class="fas fa-rocket text-white text-xl"></i>
+                                </div>
+                                <div class="absolute -top-2 -right-2 w-6 h-6 bg-white rounded-full flex items-center justify-center shadow-md">
+                                    <span class="text-slate-900 font-bold text-sm">5</span>
+                                </div>
+                            </div>
+                            <!-- Content -->
+                            <div class="flex-1 md:text-center">
+                                <h3 class="text-xl font-bold text-white mb-3">IMPLEMENTAMOS</h3>
+                                <p class="text-gray-300 text-sm leading-relaxed">
+                                    Llevamos la solución a la operación de la empresa, garantizando una adopción fluida.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                    Portfolio de <span class="text-green-600">Soluciones</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Cuatro soluciones especializadas con IA Agéntica y tecnología avanzada para impulsar el crecimiento de tu negocio con operaciones ágiles, seguras y conectadas.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- ZKALO -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover group">
+                    <div class="bg-gradient-to-br from-slate-700 to-slate-800 p-6 text-white">
+                        <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-cogs text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">ZKALO</h3>
+                        <h4 class="text-sm font-semibold mb-3 text-gray-200">ESCALABILIDAD DE PROCESOS</h4>
+                        <p class="text-gray-100 text-sm">
+                            Impulsamos tu negocio con IA Agéntica, operaciones ágiles, seguras y conectadas.
+                        </p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-2 text-gray-600 text-sm">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mr-2 mt-1 text-xs"></i>
+                                <span>Automatización y gestión integrada</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mr-2 mt-1 text-xs"></i>
+                                <span>IA Agéntica aplicada a proyectos e IAM</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mr-2 mt-1 text-xs"></i>
+                                <span>Onboarding digital y trabajo colaborativo</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mr-2 mt-1 text-xs"></i>
+                                <span>CRM + CX</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mr-2 mt-1 text-xs"></i>
+                                <span>Automatización de marketing, funnels y remarketing</span>
+                            </li>
+                        </ul>
+                        <a href="#contacto" class="inline-block mt-4 text-green-600 font-semibold hover:text-green-700 transition-colors duration-300 text-sm">
+                            Saber más <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- KREXKO -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover group">
+                    <div class="bg-gradient-to-br from-blue-600 to-blue-700 p-6 text-white">
+                        <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-chart-line text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">KREXKO</h3>
+                        <h4 class="text-sm font-semibold mb-3 text-gray-200">ANALYTICS + DATA QUALITY + MONITORING</h4>
+                        <p class="text-gray-100 text-sm">
+                            Convertimos tus datos en decisiones confiables con IA Agéntica y analytics avanzados.
+                        </p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-2 text-gray-600 text-sm">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mr-2 mt-1 text-xs"></i>
+                                <span>KPIs, reportes automáticos, dashboards, insights y alertas</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mr-2 mt-1 text-xs"></i>
+                                <span>Gobernanza y calidad de datos</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mr-2 mt-1 text-xs"></i>
+                                <span>Capacitación en uso de datos</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mr-2 mt-1 text-xs"></i>
+                                <span>Análisis comercial y de clientes</span>
+                            </li>
+                        </ul>
+                        <a href="#contacto" class="inline-block mt-4 text-green-600 font-semibold hover:text-green-700 transition-colors duration-300 text-sm">
+                            Saber más <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- DATIXK -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover group">
+                    <div class="bg-gradient-to-br from-green-600 to-green-700 p-6 text-white">
+                        <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-database text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">DATIXK</h3>
+                        <h4 class="text-sm font-semibold mb-3 text-gray-200">TRAZABILIDAD & DATOS</h4>
+                        <p class="text-gray-100 text-sm">
+                            Organizamos y protegemos tus datos para generar valor.
+                        </p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-2 text-gray-600 text-sm">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mr-2 mt-1 text-xs"></i>
+                                <span>Limpieza y puntos ciegos</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mr-2 mt-1 text-xs"></i>
+                                <span>Arquitectura de datos y KPIs centralizados</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mr-2 mt-1 text-xs"></i>
+                                <span>Gobierno de datos y backups</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mr-2 mt-1 text-xs"></i>
+                                <span>Performance</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mr-2 mt-1 text-xs"></i>
+                                <span>Capacitación en gestión de datos</span>
+                            </li>
+                        </ul>
+                        <a href="#contacto" class="inline-block mt-4 text-green-600 font-semibold hover:text-green-700 transition-colors duration-300 text-sm">
+                            Saber más <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Cuarto Producto -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover group">
+                    <div class="bg-gradient-to-br from-purple-600 to-purple-700 p-6 text-white">
+                        <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-compass text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">STRATIXK</h3>
+                        <h4 class="text-sm font-semibold mb-3 text-gray-200">RESEARCH & STRATEGY</h4>
+                        <p class="text-gray-100 text-sm">
+                            Ayudamos a comprender a tus clientes para desarrollar estrategias de crecimiento efectivas.
+                        </p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-2 text-gray-600 text-sm">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mr-2 mt-1 text-xs"></i>
+                                <span>Estrategias comerciales basadas en data</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mr-2 mt-1 text-xs"></i>
+                                <span>Uso responsable de datos externos</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mr-2 mt-1 text-xs"></i>
+                                <span>Capacitación en estrategia y análisis de mercado</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mr-2 mt-1 text-xs"></i>
+                                <span>Research competitivo, Estrategia de clientes, Pricing intelligence</span>
+                            </li>
+                        </ul>
+                        <a href="#contacto" class="inline-block mt-4 text-green-600 font-semibold hover:text-green-700 transition-colors duration-300 text-sm">
+                            Saber más <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REMOVED DUPLICATE: Process Section moved before Services Section -->
+
+    <!-- Case Study Section -->
+    <section class="py-20 bg-white hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                    Aplicación <span class="text-green-600">Real</span> a un Negocio
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Caso práctico: PyME de indumentaria que vende por Tienda Nube y en locales, 
+                    quiere comenzar a operar en Mercado Libre y necesita profesionalizar su operación.
+                </p>
+            </div>
+            
+            <div class="bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-8 md:p-12">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">El Desafío</h3>
+                        <p class="text-gray-600 mb-6">
+                            Una PyME de indumentaria exitosa necesita escalar su operación para ingresar a nuevos canales de venta. 
+                            Para crecer sin colapsar, requiere ordenar y profesionalizar todas sus áreas clave.
+                        </p>
+                        <div class="bg-white rounded-lg p-6 shadow-sm">
+                            <h4 class="font-semibold text-gray-900 mb-3">Procesa Solutions mejora:</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">🟢</span>
+                                    <span class="text-gray-700">Catálogo de productos</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">🔵</span>
+                                    <span class="text-gray-700">Stock y logística</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">🟣</span>
+                                    <span class="text-gray-700">Ventas y administración</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">🟡</span>
+                                    <span class="text-gray-700">Atención al cliente</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <div class="bg-white rounded-xl shadow-lg p-8 border border-gray-200">
+                            <h4 class="text-xl font-bold text-gray-900 mb-6">Resultado</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 bg-green-50 rounded-lg">
+                                    <span class="text-gray-700">Operación escalable</span>
+                                    <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                                </div>
+                                <div class="flex items-center justify-between p-4 bg-blue-50 rounded-lg">
+                                    <span class="text-gray-700">Datos organizados</span>
+                                    <i class="fas fa-check-circle text-blue-600 text-xl"></i>
+                                </div>
+                                <div class="flex items-center justify-between p-4 bg-purple-50 rounded-lg">
+                                    <span class="text-gray-700">Decisiones informadas</span>
+                                    <i class="fas fa-check-circle text-purple-600 text-xl"></i>
+                                </div>
+                                <div class="flex items-center justify-between p-4 bg-yellow-50 rounded-lg">
+                                    <span class="text-gray-700">Crecimiento ordenado</span>
+                                    <i class="fas fa-check-circle text-yellow-600 text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics Section -->
+    <section id="metricas" class="py-20 gradient-bg text-white relative overflow-hidden" style="display: none;">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-20 h-20 border border-green-600 rounded-full animate-pulse-slow"></div>
+            <div class="absolute top-32 right-20 w-16 h-16 border border-green-600 rounded-full animate-pulse-slow" style="animation-delay: 1s;"></div>
+            <div class="absolute bottom-20 left-32 w-24 h-24 border border-green-600 rounded-full animate-pulse-slow" style="animation-delay: 2s;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    Resultados que <span class="text-green-600">Hablan</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Nuestros clientes han experimentado transformaciones significativas en sus operaciones y resultados de negocio.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Metric 1 -->
+                <div class="text-center">
+                    <div class="counter-number" data-target="95">0</div>
+                    <div class="text-2xl font-bold text-green-600 mb-2">%</div>
+                    <div class="text-lg text-gray-300">Calidad de datos garantizada</div>
+                </div>
+                
+                <!-- Metric 2 -->
+                <div class="text-center">
+                    <div class="counter-number" data-target="50">0</div>
+                    <div class="text-2xl font-bold text-green-600 mb-2">+</div>
+                    <div class="text-lg text-gray-300">Proyectos de analytics</div>
+                </div>
+                
+                <!-- Metric 3 -->
+                <div class="text-center">
+                    <div class="counter-number" data-target="100">0</div>
+                    <div class="text-2xl font-bold text-green-600 mb-2">%</div>
+                    <div class="text-lg text-gray-300">Trazabilidad completa</div>
+                </div>
+                
+                <!-- Metric 4 -->
+                <div class="text-center">
+                    <div class="counter-number" data-target="24">0</div>
+                    <div class="text-2xl font-bold text-green-600 mb-2">/7</div>
+                    <div class="text-lg text-gray-300">Monitoreo continuo</div>
+                </div>
+            </div>
+            
+            <!-- Client Testimonials -->
+            <div class="mt-20">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-xl p-8 border border-white border-opacity-20">
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-6 italic">
+                            "La implementación de monitoreo de calidad de datos de Procesa nos permitió detectar y corregir inconsistencias que no sabíamos que existían. Ahora confiamos plenamente en nuestros reportes."
+                        </p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Ana García</div>
+                                <div class="text-sm text-gray-400">Directora de Datos, RetailCorp</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-xl p-8 border border-white border-opacity-20">
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-6 italic">
+                            "El sistema de trazabilidad que implementó Procesa nos dio visibilidad completa del flujo de nuestros datos. Ahora podemos auditar cualquier proceso con total confianza."
+                        </p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Carlos Mendoza</div>
+                                <div class="text-sm text-gray-400">CTO, FinanceCorp</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-xl p-8 border border-white border-opacity-20">
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-6 italic">
+                            "Los dashboards de monitoreo que desarrolló Procesa nos alertan inmediatamente sobre cualquier anomalía en nuestros datos. La tranquilidad que nos da es invaluable."
+                        </p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Laura Rodríguez</div>
+                                <div class="text-sm text-gray-400">VP Analytics, ManufacturingCorp</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="equipo" class="py-20 bg-gradient-to-br from-slate-900 via-gray-900 to-black relative overflow-hidden">
+        <!-- Animated Background -->
+        <div class="absolute inset-0">
+            <!-- Floating Orbs -->
+            <div class="floating-orb orb-1"></div>
+            <div class="floating-orb orb-2"></div>
+            <div class="floating-orb orb-3"></div>
+            <div class="floating-orb orb-4"></div>
+            
+            <!-- Neural Network Background -->
+            <svg class="absolute inset-0 w-full h-full opacity-10" viewBox="0 0 1200 800">
+                <!-- Network Nodes -->
+                <circle cx="200" cy="150" r="3" fill="#10b981" class="animate-pulse">
+                    <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="400" cy="200" r="3" fill="#3b82f6" class="animate-pulse">
+                    <animate attributeName="opacity" values="0.3;1;0.3" dur="2.5s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="600" cy="180" r="3" fill="#8b5cf6" class="animate-pulse">
+                    <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="800" cy="220" r="3" fill="#f59e0b" class="animate-pulse">
+                    <animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" repeatCount="indefinite"/>
+                </circle>
+                
+                <!-- Connecting Lines -->
+                <line x1="200" y1="150" x2="400" y2="200" stroke="#10b981" stroke-width="1" opacity="0.3">
+                    <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3s" repeatCount="indefinite"/>
+                </line>
+                <line x1="400" y1="200" x2="600" y2="180" stroke="#3b82f6" stroke-width="1" opacity="0.3">
+                    <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.8s" repeatCount="indefinite"/>
+                </line>
+                <line x1="600" y1="180" x2="800" y2="220" stroke="#8b5cf6" stroke-width="1" opacity="0.3">
+                    <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.5s" repeatCount="indefinite"/>
+                </line>
+            </svg>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                    Nuestro <span class="text-green-400">Equipo</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-12">
+                    Un equipo de expertos apasionados por los datos y comprometidos con la excelencia en cada proyecto.
+                </p>
+            </div>
+            
+            <!-- 3D Team Cards Container -->
+            <div class="team-3d-container relative h-96 md:h-[500px] perspective-1000 pb-16">
+                
+                <!-- Team Member 1: María Elena -->
+                <div class="team-card-3d active" data-member="0">
+                    <div class="team-card-inner">
+                        <!-- Front Face -->
+                        <div class="team-card-front">
+                            <div class="relative h-full bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl overflow-hidden">
+                                <img src="../images/team/maria-elena.jpg" alt="María Elena Recalde" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                                
+                                <!-- Floating Data Points -->
+                                <div class="absolute top-4 right-4 space-y-2">
+                                    <div class="w-2 h-2 bg-white rounded-full animate-ping"></div>
+                                    <div class="w-2 h-2 bg-green-300 rounded-full animate-ping" style="animation-delay: 0.5s;"></div>
+                                    <div class="w-2 h-2 bg-blue-300 rounded-full animate-ping" style="animation-delay: 1s;"></div>
+                                </div>
+                                
+                                <!-- Content -->
+                                <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                                    <div class="flex items-center mb-3">
+                                        <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mr-3">
+                                            <i class="fas fa-crown text-white text-xl"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-bold">María Elena Recalde</h3>
+                                            <p class="text-green-200 text-sm">Chief Executive Officer</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-xs text-white/80 mb-3">Haz clic para ver más detalles</div>
+                                    <div class="flex space-x-1">
+                                        <div class="h-1 bg-white/60 rounded-full flex-1"></div>
+                                        <div class="h-1 bg-white/30 rounded-full flex-1"></div>
+                                        <div class="h-1 bg-white/30 rounded-full flex-1"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Back Face -->
+                        <div class="team-card-back">
+                            <div class="h-full bg-white rounded-2xl p-6 flex flex-col justify-center">
+                                <div class="text-center mb-6">
+                                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-crown text-green-600 text-2xl"></i>
+                                    </div>
+                                    <h3 class="text-2xl font-bold text-gray-900 mb-2">María Elena Recalde</h3>
+                                    <p class="text-green-600 font-semibold mb-4">Chief Executive Officer</p>
+                                </div>
+                                
+                                <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                                    Líder ejecutiva especializada en estrategia de datos y transformación digital. 
+                                    Con amplia experiencia en la implementación de soluciones de analytics y calidad de datos a nivel empresarial.
+                                </p>
+                                
+                                <!-- Skills -->
+                                <div class="mb-6">
+                                    <div class="flex flex-wrap gap-2 justify-center">
+                                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Estrategia de Datos</span>
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">Transformación Digital</span>
+                                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-medium">Liderazgo</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Social Links -->
+                                <div class="flex justify-center space-x-3">
+                                    <a href="#" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-green-600 hover:text-white transition-all duration-300">
+                                        <i class="fab fa-linkedin"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-green-600 hover:text-white transition-all duration-300">
+                                        <i class="fas fa-envelope"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2: Agustina -->
+                <div class="team-card-3d" data-member="1">
+                    <div class="team-card-inner">
+                        <!-- Front Face -->
+                        <div class="team-card-front">
+                            <div class="relative h-full bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl overflow-hidden">
+                                <img src="../images/team/agustina-ivanna.jpg" alt="Agustina Ivanna Ruston" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                                
+                                <!-- Floating Data Points -->
+                                <div class="absolute top-4 right-4 space-y-2">
+                                    <div class="w-2 h-2 bg-white rounded-full animate-ping"></div>
+                                    <div class="w-2 h-2 bg-purple-300 rounded-full animate-ping" style="animation-delay: 0.5s;"></div>
+                                    <div class="w-2 h-2 bg-pink-300 rounded-full animate-ping" style="animation-delay: 1s;"></div>
+                                </div>
+                                
+                                <!-- Content -->
+                                <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                                    <div class="flex items-center mb-3">
+                                        <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mr-3">
+                                            <i class="fas fa-lightbulb text-white text-xl"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-bold">Agustina Ivanna Ruston</h3>
+                                            <p class="text-purple-200 text-sm">Chief Product Officer</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-xs text-white/80 mb-3">Haz clic para ver más detalles</div>
+                                    <div class="flex space-x-1">
+                                        <div class="h-1 bg-white/30 rounded-full flex-1"></div>
+                                        <div class="h-1 bg-white/60 rounded-full flex-1"></div>
+                                        <div class="h-1 bg-white/30 rounded-full flex-1"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Back Face -->
+                        <div class="team-card-back">
+                            <div class="h-full bg-white rounded-2xl p-6 flex flex-col justify-center">
+                                <div class="text-center mb-6">
+                                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-lightbulb text-purple-600 text-2xl"></i>
+                                    </div>
+                                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Agustina Ivanna Ruston</h3>
+                                    <p class="text-purple-600 font-semibold mb-4">Chief Product Officer</p>
+                                </div>
+                                
+                                <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                                    Especialista en desarrollo de productos de analytics y experiencia de usuario. 
+                                    Experta en diseñar soluciones de monitoreo y trazabilidad que maximizan la adopción y el valor para los usuarios.
+                                </p>
+                                
+                                <!-- Skills -->
+                                <div class="mb-6">
+                                    <div class="flex flex-wrap gap-2 justify-center">
+                                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-medium">Desarrollo de Productos</span>
+                                        <span class="px-3 py-1 bg-pink-100 text-pink-700 rounded-full text-xs font-medium">UX/UI Design</span>
+                                        <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-medium">Analytics</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Social Links -->
+                                <div class="flex justify-center space-x-3">
+                                    <a href="#" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-purple-600 hover:text-white transition-all duration-300">
+                                        <i class="fab fa-linkedin"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-purple-600 hover:text-white transition-all duration-300">
+                                        <i class="fas fa-envelope"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3: Juan Carlos -->
+                <div class="team-card-3d" data-member="2">
+                    <div class="team-card-inner">
+                        <!-- Front Face -->
+                        <div class="team-card-front">
+                            <div class="relative h-full bg-gradient-to-br from-blue-500 to-cyan-600 rounded-2xl overflow-hidden">
+                                <img src="../images/team/juan-carlos.jpg" alt="Juan Carlos Cantu" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                                
+                                <!-- Floating Data Points -->
+                                <div class="absolute top-4 right-4 space-y-2">
+                                    <div class="w-2 h-2 bg-white rounded-full animate-ping"></div>
+                                    <div class="w-2 h-2 bg-blue-300 rounded-full animate-ping" style="animation-delay: 0.5s;"></div>
+                                    <div class="w-2 h-2 bg-cyan-300 rounded-full animate-ping" style="animation-delay: 1s;"></div>
+                                </div>
+                                
+                                <!-- Content -->
+                                <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                                    <div class="flex items-center mb-3">
+                                        <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mr-3">
+                                            <i class="fas fa-code text-white text-xl"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-bold">Juan Carlos Cantu</h3>
+                                            <p class="text-blue-200 text-sm">Chief Technology Officer</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-xs text-white/80 mb-3">Haz clic para ver más detalles</div>
+                                    <div class="flex space-x-1">
+                                        <div class="h-1 bg-white/30 rounded-full flex-1"></div>
+                                        <div class="h-1 bg-white/30 rounded-full flex-1"></div>
+                                        <div class="h-1 bg-white/60 rounded-full flex-1"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Back Face -->
+                        <div class="team-card-back">
+                            <div class="h-full bg-white rounded-2xl p-6 flex flex-col justify-center">
+                                <div class="text-center mb-6">
+                                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-code text-blue-600 text-2xl"></i>
+                                    </div>
+                                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Juan Carlos Cantu</h3>
+                                    <p class="text-blue-600 font-semibold mb-4">Chief Technology Officer</p>
+                                </div>
+                                
+                                <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                                    Arquitecto tecnológico especializado en infraestructura de datos, sistemas de monitoreo y analytics. 
+                                    Experto en implementar soluciones escalables de calidad de datos y trazabilidad empresarial.
+                                </p>
+                                
+                                <!-- Skills -->
+                                <div class="mb-6">
+                                    <div class="flex flex-wrap gap-2 justify-center">
+                                        <span class="px-3 py-1 bg-cyan-100 text-cyan-700 rounded-full text-xs font-medium">Software Engineer</span>
+                                        <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-medium">Estrategia Técnica</span>
+                                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-medium">Agentic AI Enthusiast</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Social Links -->
+                                <div class="flex justify-center space-x-3">
+                                    <a href="#" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-blue-600 hover:text-white transition-all duration-300">
+                                        <i class="fab fa-linkedin"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-blue-600 hover:text-white transition-all duration-300">
+                                        <i class="fas fa-envelope"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation Controls -->
+                <div class="absolute bottom-[-50px] left-1/2 transform -translate-x-1/2 flex space-x-4">
+                    <button class="team-nav-3d active" data-member="0">
+                        <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white shadow-lg hover:shadow-xl transition-all duration-300">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                    </button>
+                    <button class="team-nav-3d" data-member="1">
+                        <div class="w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center text-white shadow-lg hover:shadow-xl transition-all duration-300">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                    </button>
+                    <button class="team-nav-3d" data-member="2">
+                        <div class="w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center text-white shadow-lg hover:shadow-xl transition-all duration-300">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+
+    <!-- CTA Section -->
+    <section id="contacto" class="py-20 gradient-bg text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-20 left-20 w-32 h-32 border-2 border-green-600 rounded-full animate-pulse-slow"></div>
+            <div class="absolute bottom-20 right-20 w-24 h-24 border-2 border-green-600 rounded-full animate-pulse-slow" style="animation-delay: 1s;"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                ¿Trabajamos <span class="text-green-600">Juntos</span>?
+            </h2>
+            <p class="text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
+                Te ayudamos a escalar tu operación, profesionalizar tu negocio y crecer con orden. 
+                Reunión de diagnóstico gratuita.
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Contact Form -->
+                <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-xl p-8 border border-white border-opacity-20">
+                    <h3 class="text-2xl font-bold mb-6">Solicita una Demo</h3>
+                    <form class="space-y-6">
+                        <div>
+                            <input type="text" placeholder="Nombre completo" class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 border border-white border-opacity-30 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-green-600">
+                        </div>
+                        <div>
+                            <input type="email" placeholder="Email empresarial" class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 border border-white border-opacity-30 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-green-600">
+                        </div>
+                        <div>
+                            <input type="text" placeholder="Empresa" class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 border border-white border-opacity-30 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-green-600">
+                        </div>
+                        <div>
+                            <textarea placeholder="Cuéntanos sobre tu proyecto" rows="4" class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 border border-white border-opacity-30 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-green-600 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-green-700 transition-all duration-300 transform hover:scale-105">
+                            Solicitar Demo Gratuita
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-xl p-8 border border-white border-opacity-20">
+                        <h3 class="text-2xl font-bold mb-6">Contáctanos Directamente</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div class="bg-green-600 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-white"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold">Email</div>
+                                    <div class="text-gray-300">contacto@procesasolutions.com</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="bg-green-600 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-white"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold">Teléfono</div>
+                                    <div class="text-gray-300">+1 (555) 123-4567</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="bg-green-600 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold">Oficina</div>
+                                    <div class="text-gray-300">Ciudad de México, México</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="flex justify-center space-x-6">
+                            <a href="#" class="bg-white bg-opacity-20 w-12 h-12 rounded-full flex items-center justify-center hover:bg-green-600 transition-colors duration-300">
+                                <i class="fab fa-linkedin text-white text-xl"></i>
+                            </a>
+                            <a href="#" class="bg-white bg-opacity-20 w-12 h-12 rounded-full flex items-center justify-center hover:bg-green-600 transition-colors duration-300">
+                                <i class="fab fa-twitter text-white text-xl"></i>
+                            </a>
+                            <a href="#" class="bg-white bg-opacity-20 w-12 h-12 rounded-full flex items-center justify-center hover:bg-green-600 transition-colors duration-300">
+                                <i class="fab fa-github text-white text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="text-2xl font-bold mb-4">
+                        <span class="text-green-600">Procesa</span> Solutions
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        Consultora especializada en procesos y datos para PyMEs. Transformamos procesos, potenciamos resultados.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-green-600 transition-colors duration-300">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-green-600 transition-colors duration-300">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-green-600 transition-colors duration-300">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Servicios</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-green-600 transition-colors duration-300">ZKALO - Escalabilidad</a></li>
+                        <li><a href="#" class="hover:text-green-600 transition-colors duration-300">KREXKO - Analytics</a></li>
+                        <li><a href="#" class="hover:text-green-600 transition-colors duration-300">DATIXK - Trazabilidad</a></li>
+                        <li><a href="#" class="hover:text-green-600 transition-colors duration-300">Research & Strategy</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Company -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Empresa</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#equipo" class="hover:text-green-600 transition-colors duration-300">Equipo</a></li>
+                        <li><a href="#" class="hover:text-green-600 transition-colors duration-300">Carreras</a></li>
+                        <li><a href="#" class="hover:text-green-600 transition-colors duration-300">Blog</a></li>
+                        <li><a href="#" class="hover:text-green-600 transition-colors duration-300">Casos de Éxito</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contacto</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>contacto@procesasolutions.com</li>
+                        <li>Reunión de diagnóstico gratuita</li>
+                        <li>Especialistas en PyMEs</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Procesa Solutions. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-blur');
+            } else {
+                navbar.classList.remove('navbar-blur');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu if open
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Counter animation
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            const timer = setInterval(() => {
+                start += increment;
+                element.textContent = Math.floor(start);
+                
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                }
+            }, 16);
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Add animation classes
+                    if (entry.target.classList.contains('counter-number')) {
+                        const target = parseInt(entry.target.getAttribute('data-target'));
+                        animateCounter(entry.target, target);
+                        entry.target.classList.add('animate-counter');
+                    } else {
+                        entry.target.classList.add('animate-fade-in');
+                    }
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.addEventListener('DOMContentLoaded', () => {
+            // Counter elements
+            document.querySelectorAll('.counter-number').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Other animated elements
+            document.querySelectorAll('.card-hover, .team-card').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por tu interés! Nos pondremos en contacto contigo pronto.');
+        });
+
+        // Add floating particles animation
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 4 + 's';
+            particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            
+            document.querySelector('.data-particles').appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 5000);
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 2000);
+
+        // Parallax Effect
+        function initParallax() {
+            const parallaxBg = document.querySelector('.parallax-bg');
+            const heroSection = document.getElementById('inicio');
+            
+            if (!parallaxBg || !heroSection) return;
+            
+            let ticking = false;
+            
+            function updateParallax() {
+                const scrolled = window.pageYOffset;
+                const heroHeight = heroSection.offsetHeight;
+                const scrollProgress = Math.min(scrolled / heroHeight, 1);
+                
+                // Parallax movement - slower than scroll
+                const parallaxSpeed = 0.5;
+                const translateY = scrolled * parallaxSpeed;
+                
+                // Scale effect based on scroll
+                const scale = 1 + (scrollProgress * 0.1);
+                
+                // Apply transform
+                parallaxBg.style.transform = `translateY(${translateY}px) scale(${scale})`;
+                
+                ticking = false;
+            }
+            
+            function requestTick() {
+                if (!ticking) {
+                    requestAnimationFrame(updateParallax);
+                    ticking = true;
+                }
+            }
+            
+            // Listen to scroll events
+            window.addEventListener('scroll', requestTick, { passive: true });
+            
+            // Initial call
+            updateParallax();
+        }
+        
+        // Initialize parallax when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initParallax);
+        
+        // Enhanced particle system for better performance
+        function createEnhancedParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 4 + 's';
+            particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            particle.style.opacity = Math.random() * 0.5 + 0.3;
+            
+            document.querySelector('.data-particles').appendChild(particle);
+            
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.remove();
+                }
+            }, 5000);
+        }
+        
+        // Replace the simple particle creation with enhanced version
+        setInterval(createEnhancedParticle, 3000);
+
+        // REMOVED ALL DUPLICATE CODE - BUT KEEPING NECESSARY FUNCTIONS
+        
+        // Refined process section animations
+        function initProcessAnimations() {
+            const processSteps = document.querySelectorAll('.process-step');
+            const progressBar = document.querySelector('.process-progress');
+            const mobileTimeline = document.querySelector('.mobile-timeline-line');
+            let currentActiveStep = 0;
+            let cyclingInterval;
+            
+            const processObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        startProcessAnimation();
+                        processObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+            
+            function startProcessAnimation() {
+                if (cyclingInterval) clearInterval(cyclingInterval);
+                
+                function activateStep(stepIndex) {
+                    processSteps.forEach((step, index) => {
+                        if (index <= stepIndex) {
+                            step.classList.add('active');
+                        } else {
+                            step.classList.remove('active');
+                        }
+                    });
+                    
+                    if (progressBar) {
+                        const progress = ((stepIndex + 1) / processSteps.length) * 100;
+                        progressBar.style.width = `${progress}%`;
+                    }
+                    
+                    if (mobileTimeline) {
+                        const progress = ((stepIndex + 1) / processSteps.length) * 100;
+                        mobileTimeline.style.height = `${progress}%`;
+                    }
+                }
+                
+                activateStep(0);
+                currentActiveStep = 0;
+                
+                cyclingInterval = setInterval(() => {
+                    currentActiveStep = (currentActiveStep + 1) % processSteps.length;
+                    activateStep(currentActiveStep);
+                }, 3000);
+            }
+            
+            const processSection = document.querySelector('.process-step')?.closest('section');
+            if (processSection) {
+                processObserver.observe(processSection);
+            }
+        }
+        
+        /*
+            // Animate chart bars
+            function animateChartBars() {
+                const chartBars = document.querySelectorAll('.chart-bar');
+                chartBars.forEach((bar, index) => {
+                    const height = bar.getAttribute('data-height');
+                    setTimeout(() => {
+                        bar.style.height = `${height * 4}px`; // Multiply by 4 for better visual
+                    }, index * 200);
+                });
+            }
+
+            // Animate numbers
+            function animateNumbers() {
+                const numbers = document.querySelectorAll('.animated-number');
+                numbers.forEach(numberEl => {
+                    const target = parseFloat(numberEl.getAttribute('data-target'));
+                    let current = 0;
+                    const increment = target / 60; // 60 frames for smooth animation
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        numberEl.textContent = target % 1 === 0 ? Math.floor(current) : current.toFixed(1);
+                    }, 50);
+                });
+            }
+
+            // Animate progress bars
+            function animateProgressBars() {
+                const progressBars = document.querySelectorAll('.progress-bar');
+                progressBars.forEach((bar, index) => {
+                    const width = bar.getAttribute('data-width');
+                    setTimeout(() => {
+                        bar.style.width = `${width}%`;
+                    }, 1000 + (index * 300));
+                });
+            }
+
+            // Animate counter values
+            function animateCounterValues() {
+                const counters = document.querySelectorAll('.counter-value');
+                counters.forEach((counter, index) => {
+                    const target = parseFloat(counter.getAttribute('data-target'));
+                    const suffix = counter.getAttribute('data-suffix') || '';
+                    let current = 0;
+                    const increment = target / 80; // 80 frames for smooth animation
+                    const isDecimal = target % 1 !== 0;
+                    
+                    setTimeout(() => {
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                current = target;
+                                clearInterval(timer);
+                            }
+                            
+                            const displayValue = isDecimal ? current.toFixed(1) : Math.floor(current);
+                            counter.textContent = displayValue + suffix;
+                        }, 30);
+                    }, 1500 + (index * 200));
+                });
+            }
+
+            // Animate counter progress bars
+            function animateCounterProgress() {
+                const counterProgressBars = document.querySelectorAll('.counter-progress');
+                counterProgressBars.forEach((bar, index) => {
+                    const width = bar.getAttribute('data-width');
+                    setTimeout(() => {
+                        bar.style.width = `${width}%`;
+                    }, 2000 + (index * 300));
+                });
+            }
+
+            // Simulate real-time counter updates
+            function simulateCounterUpdates() {
+                const counters = document.querySelectorAll('.counter-value');
+                
+                setInterval(() => {
+                    counters.forEach(counter => {
+                        const currentTarget = parseFloat(counter.getAttribute('data-target'));
+                        const suffix = counter.getAttribute('data-suffix') || '';
+                        const isDecimal = currentTarget % 1 !== 0;
+                        
+                        // Small random variation
+                        let variation;
+                        if (currentTarget > 1000) {
+                            variation = Math.random() * 20 - 10; // ±10 for large numbers
+                        } else if (currentTarget > 100) {
+                            variation = Math.random() * 2 - 1; // ±1 for medium numbers
+                        } else {
+                            variation = Math.random() * 0.4 - 0.2; // ±0.2 for small numbers
+                        }
+                        
+                        const newTarget = Math.max(0, currentTarget + variation);
+                        counter.setAttribute('data-target', newTarget);
+                        
+                        const displayValue = isDecimal ? newTarget.toFixed(1) : Math.floor(newTarget);
+                        counter.textContent = displayValue + suffix;
+                    });
+                }, 3000); // Update every 3 seconds
+            }
+
+            // Update activity feed timestamps
+            function updateActivityTimes() {
+                const timeElements = document.querySelectorAll('.activity-time');
+                const activities = [
+                    'Nuevo registro procesado',
+                    'Validación completada', 
+                    'Análisis en progreso',
+                    'Datos sincronizados',
+                    'Reporte generado',
+                    'Backup completado'
+                ];
+                
+                setInterval(() => {
+                    timeElements.forEach((timeEl, index) => {
+                        const seconds = Math.floor(Math.random() * 30) + 1;
+                        timeEl.textContent = `hace ${seconds}s`;
+                        
+                        // Occasionally update the activity text
+                        if (Math.random() < 0.3) {
+                            const activityEl = timeEl.previousElementSibling;
+                            const randomActivity = activities[Math.floor(Math.random() * activities.length)];
+                            activityEl.textContent = randomActivity;
+                        }
+                    });
+                }, 2000); // Update every 2 seconds
+            }
+
+            // Update timestamp
+            function updateTimestamp() {
+                const timestampEl = document.getElementById('timestamp');
+                if (timestampEl) {
+                    const now = new Date();
+                    const timeString = now.toLocaleTimeString('es-ES', { 
+                        hour: '2-digit', 
+                        minute: '2-digit',
+                        second: '2-digit'
+                    });
+                    timestampEl.textContent = timeString;
+                }
+            }
+
+            // Simulate real-time data updates
+            function simulateDataUpdates() {
+                const chartBars = document.querySelectorAll('.chart-bar');
+                
+                setInterval(() => {
+                    chartBars.forEach(bar => {
+                        const currentHeight = parseInt(bar.getAttribute('data-height'));
+                        const variation = Math.random() * 4 - 2; // Random variation between -2 and +2
+                        const newHeight = Math.max(12, Math.min(32, currentHeight + variation));
+                        
+                        bar.setAttribute('data-height', newHeight);
+                        bar.style.height = `${newHeight * 4}px`;
+                    });
+                    
+                    updateTimestamp();
+                }, 3000); // Update every 3 seconds
+            }
+
+        */
+        
+        // REMOVED ALL DUPLICATE CODE 2
+        /*
+                const dashboardSection = document.querySelector('.dashboard-container');
+                let animationsStarted = false;
+                
+                function startDashboardAnimations() {
+                    if (animationsStarted) return;
+                    animationsStarted = true;
+                    
+                    console.log('Starting dashboard animations...');
+                    
+                    // Start animations
+                    setTimeout(() => {
+                        animateChartBars();
+                        animateNumbers();
+                        animateProgressBars();
+                        animateCounterValues();
+                        animateCounterProgress();
+                        updateTimestamp();
+                        
+                        // Start real-time simulations after initial animations
+                        setTimeout(() => {
+                            simulateDataUpdates();
+                            simulateCounterUpdates();
+                            updateActivityTimes();
+                        }, 3000);
+                    }, 500);
+                }
+                
+                if (dashboardSection) {
+                    const dashboardObserver = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                startDashboardAnimations();
+                                // Stop observing after first animation
+                                dashboardObserver.unobserve(entry.target);
+                            }
+                        });
+                    }, { 
+                        threshold: 0.1,
+                        rootMargin: '50px'
+                    });
+                    
+                    dashboardObserver.observe(dashboardSection);
+                    
+                    // Fallback: start animations after 3 seconds if not triggered
+                    setTimeout(() => {
+                        if (!animationsStarted) {
+                            console.log('Fallback: Starting dashboard animations after timeout');
+                            startDashboardAnimations();
+                        }
+                    }, 3000);
+                } else {
+                    console.log('Dashboard section not found, starting animations immediately');
+                    startDashboardAnimations();
+                }
+            }
+        }
+
+        // Remove duplicate hero observer for dashboard
+
+        // Process Parallax Effect
+        function initProcessParallax() {
+            const processSection = document.getElementById('proceso');
+            const parallaxLayers = document.querySelectorAll('.parallax-layer');
+            const processSteps = document.querySelectorAll('.process-step');
+            
+            function updateParallax() {
+                if (!processSection) return;
+                
+                const rect = processSection.getBoundingClientRect();
+                const sectionTop = rect.top;
+                const sectionHeight = rect.height;
+                const windowHeight = window.innerHeight;
+                
+                // Calculate scroll progress through the section
+                const scrollProgress = Math.max(0, Math.min(1, 
+                    (windowHeight - sectionTop) / (windowHeight + sectionHeight)
+                ));
+                
+                // Apply different parallax speeds to different layers
+                parallaxLayers.forEach((layer, index) => {
+                    const speed = (index + 1) * 0.8; // Increased speed for more visibility
+                    const yPos = (scrollProgress - 0.5) * 200 * speed; // Increased movement
+                    const rotateZ = (scrollProgress - 0.5) * 10 * (index + 1); // Add rotation
+                    layer.style.transform = `translateY(${yPos}px) rotateZ(${rotateZ}deg)`;
+                });
+                
+                // Parallax effect on process steps
+                processSteps.forEach((step, index) => {
+                    const stepSpeed = 0.3 + (index * 0.1); // Increased speed
+                    const yPos = (scrollProgress - 0.5) * 100 * stepSpeed; // More movement
+                    const rotateZ = (scrollProgress - 0.5) * 8 * (index % 2 === 0 ? 1 : -1); // More rotation
+                    const scale = 1 + (scrollProgress - 0.5) * 0.1 * (index + 1); // Add scaling
+                    
+                    if (step.classList.contains('animate')) {
+                        step.style.transform = `translateY(${yPos}px) rotateZ(${rotateZ}deg) scale(${scale})`;
+                    }
+                });
+            }
+            
+            // Throttled scroll listener for better performance
+            let ticking = false;
+            function onScroll() {
+                if (!ticking) {
+                    requestAnimationFrame(() => {
+                        updateParallax();
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }
+            
+            window.addEventListener('scroll', onScroll);
+            updateParallax(); // Initial call
+        }
+
+        // Timeline Hover Effects
+        function initTimelineHoverEffects() {
+            const processProgress = document.querySelector('.process-progress');
+            const mobileTimeline = document.querySelector('.mobile-timeline-line');
+            const processSteps = document.querySelectorAll('.process-step');
+            
+            if (processProgress) {
+                // Desktop timeline hover
+                processProgress.addEventListener('mouseenter', () => {
+                    // Add ripple effect
+                    createRippleEffect(processProgress);
+                    
+                    // Enhance particles
+                    const particles = processProgress.querySelectorAll('.data-particle');
+                    particles.forEach((particle, index) => {
+                        setTimeout(() => {
+                            particle.style.transform = 'scale(1.5)';
+                            particle.style.opacity = '1';
+                        }, index * 100);
+                    });
+                    
+                    // Enhance pulses
+                    const pulses = processProgress.querySelectorAll('.timeline-pulse');
+                    pulses.forEach((pulse, index) => {
+                        setTimeout(() => {
+                            pulse.style.transform = 'scale(2)';
+                            pulse.style.opacity = '0.8';
+                        }, index * 150);
+                    });
+                });
+                
+                processProgress.addEventListener('mouseleave', () => {
+                    // Reset particles
+                    const particles = processProgress.querySelectorAll('.data-particle');
+                    particles.forEach(particle => {
+                        particle.style.transform = '';
+                        particle.style.opacity = '';
+                    });
+                    
+                    // Reset pulses
+                    const pulses = processProgress.querySelectorAll('.timeline-pulse');
+                    pulses.forEach(pulse => {
+                        pulse.style.transform = '';
+                        pulse.style.opacity = '';
+                    });
+                });
+                
+                // Mouse move effect
+                processProgress.addEventListener('mousemove', (e) => {
+                    const rect = processProgress.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / rect.width) * 100;
+                    
+                    // Create trailing glow effect
+                    const glow = document.createElement('div');
+                    glow.style.cssText = `
+                        position: absolute;
+                        left: ${x}%;
+                        top: 50%;
+                        width: 20px;
+                        height: 20px;
+                        background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent);
+                        border-radius: 50%;
+                        transform: translate(-50%, -50%);
+                        pointer-events: none;
+                        animation: glowFade 1s ease-out forwards;
+                        z-index: 20;
+                    `;
+                    
+                    processProgress.appendChild(glow);
+                    
+                    setTimeout(() => {
+                        if (glow.parentNode) {
+                            glow.parentNode.removeChild(glow);
+                        }
+                    }, 1000);
+                });
+            }
+            
+            if (mobileTimeline) {
+                // Mobile timeline hover (touch-friendly)
+                mobileTimeline.addEventListener('touchstart', () => {
+                    mobileTimeline.style.transform = 'scale(1.02)';
+                    mobileTimeline.style.filter = 'brightness(1.3)';
+                });
+                
+                mobileTimeline.addEventListener('touchend', () => {
+                    mobileTimeline.style.transform = '';
+                    mobileTimeline.style.filter = '';
+                });
+            }
+        }
+        
+        // Create ripple effect
+        function createRippleEffect(element) {
+            const ripple = document.createElement('div');
+            const rect = element.getBoundingClientRect();
+            
+            ripple.style.cssText = `
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                width: 0;
+                height: 0;
+                background: radial-gradient(circle, rgba(255, 255, 255, 0.4), transparent 70%);
+                border-radius: 50%;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                animation: rippleExpand 0.8s ease-out forwards;
+                z-index: 15;
+            `;
+            
+            element.appendChild(ripple);
+            
+            setTimeout(() => {
+                if (ripple.parentNode) {
+                    ripple.parentNode.removeChild(ripple);
+                }
+            }, 800);
+        }
+        
+        // Add CSS animations for hover effects
+        const hoverStyles = document.createElement('style');
+        hoverStyles.textContent = `
+            @keyframes glowFade {
+                0% {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) scale(0.5);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(2);
+                }
+            }
+            
+            @keyframes rippleExpand {
+                0% {
+                    width: 0;
+                    height: 0;
+                    opacity: 0.8;
+                }
+                100% {
+                    width: 200px;
+                    height: 200px;
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(hoverStyles);
+
+        // Refined process section animations
+        function initProcessAnimations() {
+            const processSteps = document.querySelectorAll('.process-step');
+            const progressBar = document.querySelector('.process-progress');
+            const mobileTimeline = document.querySelector('.mobile-timeline-line');
+            let currentActiveStep = 0;
+            let cyclingInterval;
+            
+            const processObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Animate steps with natural timing
+                        processSteps.forEach((step, index) => {
+                            setTimeout(() => {
+                                step.classList.add('animate');
+                            }, index * 150);
+                        });
+                        
+                        // Animate progress bar
+                        setTimeout(() => {
+                            if (progressBar) {
+                                progressBar.style.width = '100%';
+                            }
+                        }, 600);
+                        
+                        // Animate mobile timeline
+                        setTimeout(() => {
+                            if (mobileTimeline) {
+                                mobileTimeline.style.opacity = '1';
+                            }
+                        }, 400);
+                        
+                        // Start subtle step cycling
+                        setTimeout(() => {
+                            startStepCycling();
+                        }, 1500);
+                        
+                        processObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.2
+            });
+            
+            function startStepCycling() {
+                cyclingInterval = setInterval(() => {
+                    // Remove active class from all steps
+                    processSteps.forEach(step => step.classList.remove('active'));
+                    
+                    // Add active class to current step
+                    if (processSteps[currentActiveStep]) {
+                        processSteps[currentActiveStep].classList.add('active');
+                    }
+                    
+                    // Move to next step
+                    currentActiveStep = (currentActiveStep + 1) % processSteps.length;
+                }, 3000);
+            }
+            
+            // Enhanced hover interactions
+            processSteps.forEach((step, index) => {
+                step.addEventListener('mouseenter', () => {
+                    // Pause cycling
+                    if (cyclingInterval) {
+                        clearInterval(cyclingInterval);
+                    }
+                    
+                    // Remove active from all and add to hovered
+                    processSteps.forEach(s => s.classList.remove('active'));
+                    step.classList.add('active');
+                });
+                
+                step.addEventListener('mouseleave', () => {
+                    // Resume cycling after a short delay
+                    setTimeout(() => {
+                        step.classList.remove('active');
+                        startStepCycling();
+                    }, 500);
+                });
+            });
+            
+            const processSection = document.querySelector('.process-step')?.closest('section');
+            if (processSection) {
+                processObserver.observe(processSection);
+            }
+        }
+
+        */
+        
+        // Initialize all animations when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Initialize process animations and parallax
+            initProcessAnimations();
+            initProcessParallax();
+            
+            // Initialize timeline hover effects
+            initTimelineHoverEffects();
+            
+            // Initialize timeline next step preview
+            initTimelineNextStepPreview();
+            
+            // ULTRA SIMPLE DASHBOARD ANIMATIONS
+            console.log('🚀 Starting dashboard animations NOW...');
+            
+            // Force immediate animation on page load
+            setTimeout(() => {
+                console.log('🔥 Force animating ALL elements...');
+                
+                // Find and animate ALL elements with animated-number class
+                document.querySelectorAll('.animated-number').forEach(el => {
+                    const target = parseFloat(el.getAttribute('data-target'));
+                    console.log('Animating number:', el, 'target:', target);
+                    
+                    let current = 0;
+                    const step = target / 50;
+                    
+                    const timer = setInterval(() => {
+                        current += step;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        el.textContent = Math.round(current);
+                    }, 40);
+                });
+                
+                // Find and animate ALL counter-value elements
+                document.querySelectorAll('.counter-value').forEach(el => {
+                    const target = parseFloat(el.getAttribute('data-target'));
+                    const suffix = el.getAttribute('data-suffix') || '';
+                    console.log('Animating counter:', el, 'target:', target, 'suffix:', suffix);
+                    
+                    let current = 0;
+                    const step = target / 50;
+                    
+                    const timer = setInterval(() => {
+                        current += step;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        
+                        if (suffix === '%' && target % 1 !== 0) {
+                            el.textContent = current.toFixed(1) + suffix;
+                        } else {
+                            el.textContent = Math.round(current) + suffix;
+                        }
+                    }, 40);
+                });
+                
+                // Animate ALL progress bars
+                document.querySelectorAll('.progress-bar, .counter-progress').forEach(bar => {
+                    const width = bar.getAttribute('data-width');
+                    console.log('Animating bar:', bar, 'width:', width);
+                    if (width) {
+                        bar.style.transition = 'none';
+                        bar.style.width = '0%';
+                        setTimeout(() => {
+                            bar.style.transition = 'width 2s ease-out';
+                            bar.style.width = width + '%';
+                        }, 100);
+                    }
+                });
+                
+                // Animate chart bars
+                const chartBars = document.querySelectorAll('.chart-bar');
+                console.log('Found chart bars:', chartBars.length);
+                
+                chartBars.forEach((bar, index) => {
+                    const height = bar.getAttribute('data-height');
+                    console.log(`Chart bar ${index}: height=${height}`);
+                    
+                    if (height) {
+                        // Reset to 0 first
+                        bar.style.transition = 'none';
+                        bar.style.height = '0%';
+                        
+                        // Then animate
+                        setTimeout(() => {
+                            bar.style.transition = 'height 0.5s ease-out';
+                            bar.style.height = height + '%';
+                            console.log(`Setting bar ${index} height to ${height}%`);
+                        }, 200 + (index * 100));
+                    }
+                });
+                
+                console.log('✅ ALL animations forced to start!');
+                
+                // Start random updates
+                setTimeout(() => {
+                    if (typeof startRandomUpdates === 'function') {
+                        startRandomUpdates();
+                    }
+                }, 3000);
+                
+            }, 100); // Minimal delay to ensure DOM is ready
+        });
+        
+        // Function to start random value updates
+        function startRandomUpdates() {
+            console.log('🎲 Starting random updates...');
+            
+            // Update main numbers (ROI and Precision) with random variations
+            setInterval(() => {
+                // ROI - varies between 230-270
+                const roiElement = document.querySelector('.animated-number[data-target="250"]');
+                if (roiElement) {
+                    const newROI = 230 + Math.floor(Math.random() * 40);
+                    animateValueChange(roiElement, newROI);
+                }
+                
+                // Precision - varies between 95-99.9
+                const precisionElement = document.querySelector('.animated-number[data-target="99.9"]');
+                if (precisionElement) {
+                    const newPrecision = 95 + (Math.random() * 4.9);
+                    animateValueChange(precisionElement, Math.floor(newPrecision));
+                }
+            }, 3000);
+            
+            // Update counters every 3-5 seconds
+            setInterval(() => {
+                updateCounterValues();
+            }, Math.random() * 2000 + 3000);
+            
+            // Update activity log every 2-4 seconds
+            setInterval(() => {
+                updateActivityLog();
+            }, Math.random() * 2000 + 2000);
+            
+            // Update timestamp every second
+            setInterval(() => {
+                updateTimestamp();
+            }, 1000);
+        }
+        
+        // Helper function to animate value changes smoothly
+        function animateValueChange(element, newValue, isDecimal = false, suffix = '') {
+            // Get current value without suffix
+            const currentText = element.textContent.replace(suffix, '').replace('%', '');
+            const currentValue = parseFloat(currentText) || 0;
+            const difference = newValue - currentValue;
+            const steps = 20;
+            let currentStep = 0;
+            
+            const interval = setInterval(() => {
+                currentStep++;
+                const progress = currentStep / steps;
+                const value = currentValue + (difference * progress);
+                
+                if (isDecimal) {
+                    element.textContent = value.toFixed(1) + suffix;
+                } else {
+                    element.textContent = Math.round(value) + suffix;
+                }
+                
+                if (currentStep >= steps) {
+                    clearInterval(interval);
+                }
+            }, 30);
+        }
+        
+        // Update counter values with smooth animation
+        function updateCounterValues() {
+            const counters = [
+                { selector: '.counter-value[data-target="1247"]', base: 1247, variation: 30, suffix: '' },
+                { selector: '.counter-value[data-target="89.3"]', base: 89.3, variation: 3, suffix: '%', decimal: true },
+                { selector: '.counter-value[data-target="156"]', base: 156, variation: 15, suffix: '' }
+            ];
+            
+            counters.forEach(counter => {
+                const element = document.querySelector(counter.selector);
+                if (element) {
+                    const variation = (Math.random() - 0.5) * counter.variation;
+                    const newValue = counter.base + variation;
+                    const clampedValue = Math.max(counter.base - counter.variation/2, Math.min(counter.base + counter.variation/2, newValue));
+                    
+                    animateValueChange(element, clampedValue, counter.decimal, counter.suffix);
+                }
+            });
+        }
+        
+        // Update activity log with new random activities
+        function updateActivityLog() {
+            const activities = [
+                { text: 'Nuevo registro procesado', color: 'text-green-400' },
+                { text: 'Validación completada', color: 'text-blue-400' },
+                { text: 'Análisis en progreso', color: 'text-yellow-400' },
+                { text: 'Datos sincronizados', color: 'text-purple-400' },
+                { text: 'Proceso optimizado', color: 'text-cyan-400' },
+                { text: 'Backup completado', color: 'text-emerald-400' },
+                { text: 'Sistema actualizado', color: 'text-indigo-400' },
+                { text: 'Cache limpiado', color: 'text-pink-400' },
+                { text: 'Conexión establecida', color: 'text-teal-400' },
+                { text: 'Reporte generado', color: 'text-orange-400' }
+            ];
+            
+            const activityItems = document.querySelectorAll('.activity-item');
+            console.log('Found activity items:', activityItems.length);
+            
+            if (activityItems.length >= 3) {
+                // Update each activity item
+                activityItems.forEach((item, index) => {
+                    if (index < 3) { // Only update first 3 items
+                        const randomActivity = activities[Math.floor(Math.random() * activities.length)];
+                        const randomTime = Math.floor(Math.random() * 30) + 1; // 1-30 seconds
+                        
+                        const activityText = item.querySelector('span:not(.activity-time)');
+                        const timeElement = item.querySelector('.activity-time');
+                        const dotElement = item.querySelector('.w-1');
+                        
+                        console.log(`Updating activity ${index}:`, activityText, timeElement);
+                        
+                        if (activityText && timeElement) {
+                            // Add fade effect
+                            item.style.transition = 'opacity 0.3s ease';
+                            item.style.opacity = '0.5';
+                            
+                            setTimeout(() => {
+                                activityText.textContent = randomActivity.text;
+                                timeElement.textContent = `hace ${randomTime}s`;
+                                
+                                // Update dot color to match activity
+                                if (dotElement) {
+                                    dotElement.className = `w-1 h-1 rounded-full mr-2 animate-pulse ${randomActivity.color.replace('text-', 'bg-')}`;
+                                }
+                                
+                                item.style.opacity = '1';
+                            }, 300);
+                        }
+                    }
+                });
+            }
+        }
+        
+        // Update timestamp
+        function updateTimestamp() {
+            const timestampElement = document.querySelector('#timestamp');
+            if (timestampElement) {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('es-ES', { 
+                    hour12: false,
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+                timestampElement.textContent = timeString;
+            }
+        }
+        
+        // REMOVED DUPLICATE animateValueChange function
+        
+        // IMMEDIATE TEST - Force animations on window load
+        window.addEventListener('load', () => {
+            console.log('🔴 WINDOW LOADED - FORCING ANIMATIONS!');
+            
+            // Test immediate update
+            const testROI = document.querySelector('.animated-number[data-target="250"]');
+            const testPrecision = document.querySelector('.animated-number[data-target="99.9"]');
+            
+            if (testROI) {
+                console.log('✅ Found ROI element, setting to 250');
+                testROI.textContent = '250';
+            } else {
+                console.log('❌ ROI element NOT FOUND!');
+            }
+            
+            if (testPrecision) {
+                console.log('✅ Found Precision element, setting to 99');
+                testPrecision.textContent = '99';
+            } else {
+                console.log('❌ Precision element NOT FOUND!');
+            }
+            
+            // Force animate after 1 second
+            setTimeout(() => {
+                console.log('🔵 FORCING ALL ANIMATIONS AGAIN!');
+                
+                // Reset and animate all numbers
+                document.querySelectorAll('.animated-number, .counter-value').forEach(el => {
+                    el.textContent = '0';
+                });
+                
+                // Animate them
+                document.querySelectorAll('.animated-number').forEach(el => {
+                    const target = parseFloat(el.getAttribute('data-target'));
+                    let current = 0;
+                    const timer = setInterval(() => {
+                        current += target / 50;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        el.textContent = Math.round(current);
+                    }, 30);
+                });
+                
+                document.querySelectorAll('.counter-value').forEach(el => {
+                    const target = parseFloat(el.getAttribute('data-target'));
+                    const suffix = el.getAttribute('data-suffix') || '';
+                    let current = 0;
+                    const timer = setInterval(() => {
+                        current += target / 50;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        if (suffix === '%' && target % 1 !== 0) {
+                            el.textContent = current.toFixed(1) + suffix;
+                        } else {
+                            el.textContent = Math.round(current) + suffix;
+                        }
+                    }, 30);
+                });
+                
+                // FORCE CHART BARS ANIMATION
+                console.log('🔶 FORCING CHART BARS!');
+                document.querySelectorAll('.chart-bar').forEach((bar, index) => {
+                    const height = bar.getAttribute('data-height');
+                    if (height) {
+                        setTimeout(() => {
+                            bar.style.height = height + '%';
+                            console.log(`Forced bar ${index} to ${height}%`);
+                        }, index * 100);
+                    }
+                });
+            }, 1000);
+        });
+        
+        // 3D Team Carousel Functionality
+        let currentTeamMember = 0;
+        const totalTeamMembers = 3;
+        let autoRotationInterval = null;
+        
+        function updateTeam3D() {
+            const cards = document.querySelectorAll('.team-card-3d');
+            const navBtns = document.querySelectorAll('.team-nav-3d');
+            
+            cards.forEach((card, index) => {
+                // Calculate circular positions
+                let position = (index - currentTeamMember + totalTeamMembers) % totalTeamMembers;
+                
+                let translateX, rotateY, scale, zIndex, opacity;
+                
+                // Position 0: Center (active)
+                if (position === 0) {
+                    translateX = 0;
+                    rotateY = 0;
+                    scale = 1;
+                    zIndex = 10;
+                    opacity = 1;
+                    card.classList.add('active');
+                }
+                // Position 1: Right
+                else if (position === 1) {
+                    translateX = 120;
+                    rotateY = -45;
+                    scale = 0.8;
+                    zIndex = 8;
+                    opacity = 0.7;
+                    card.classList.remove('active');
+                }
+                // Position 2: Left (wraps around)
+                else if (position === 2) {
+                    translateX = -120;
+                    rotateY = 45;
+                    scale = 0.8;
+                    zIndex = 8;
+                    opacity = 0.7;
+                    card.classList.remove('active');
+                }
+                
+                // Apply transforms
+                card.style.transform = `translateX(${translateX}%) rotateY(${rotateY}deg) scale(${scale})`;
+                card.style.zIndex = zIndex;
+                card.style.opacity = opacity;
+            });
+            
+            // Update navigation buttons
+            navBtns.forEach((btn, index) => {
+                if (index === currentTeamMember) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+        
+        function goToTeamMember(memberIndex) {
+            currentTeamMember = memberIndex;
+            updateTeam3D();
+        }
+        
+        function nextTeamMember() {
+            currentTeamMember = (currentTeamMember + 1) % totalTeamMembers;
+            updateTeam3D();
+        }
+        
+        function prevTeamMember() {
+            currentTeamMember = (currentTeamMember - 1 + totalTeamMembers) % totalTeamMembers;
+            updateTeam3D();
+        }
+        
+        // Initialize 3D Team Carousel
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation buttons
+            const teamNavBtns = document.querySelectorAll('.team-nav-3d');
+            teamNavBtns.forEach((btn, index) => {
+                btn.addEventListener('click', () => goToTeamMember(index));
+            });
+            
+            // Card click navigation and hover pause
+            const teamCards = document.querySelectorAll('.team-card-3d');
+            teamCards.forEach((card, index) => {
+                card.addEventListener('click', () => {
+                    if (index !== currentTeamMember) {
+                        goToTeamMember(index);
+                    }
+                });
+                
+                // Pause auto-rotation on hover
+                card.addEventListener('mouseenter', stopAutoRotation);
+                card.addEventListener('mouseleave', startAutoRotation);
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') {
+                    prevTeamMember();
+                } else if (e.key === 'ArrowRight') {
+                    nextTeamMember();
+                }
+            });
+            
+            // Auto-rotation with pause on hover
+            function startAutoRotation() {
+                autoRotationInterval = setInterval(nextTeamMember, 4000); // Change every 4 seconds
+            }
+            
+            function stopAutoRotation() {
+                if (autoRotationInterval) {
+                    clearInterval(autoRotationInterval);
+                    autoRotationInterval = null;
+                }
+            }
+            
+            // Start auto-rotation
+            startAutoRotation();
+            
+            // Touch/swipe support
+            let startX = 0;
+            let endX = 0;
+            
+            const container = document.querySelector('.team-3d-container');
+            if (container) {
+                container.addEventListener('touchstart', (e) => {
+                    startX = e.touches[0].clientX;
+                });
+                
+                container.addEventListener('touchend', (e) => {
+                    endX = e.changedTouches[0].clientX;
+                    const diff = startX - endX;
+                    
+                    if (Math.abs(diff) > 50) {
+                        if (diff > 0) {
+                            nextTeamMember();
+                        } else {
+                            prevTeamMember();
+                        }
+                    }
+                });
+            }
+            
+            // Initialize positions
+            updateTeam3D();
+        });
+    </script>
+</body>
+</html>
+
+
