@@ -138,31 +138,144 @@ const Team = () => {
   }
 
 
-  const FloatingOrbs = () => (
-    <>
-      {[...Array(4)].map((_, i) => (
-        <motion.div
-          key={i}
-          className={`absolute w-20 h-20 md:w-32 md:h-32 rounded-full blur-2xl md:blur-3xl opacity-60 md:opacity-100 ${
-            i === 0 ? 'bg-gradient-to-r from-green-500 to-green-600 top-5 md:top-10 left-5 md:left-10' :
-            i === 1 ? 'bg-gradient-to-r from-green-400 to-green-500 top-10 md:top-20 right-5 md:right-15' :
-            i === 2 ? 'bg-gradient-to-r from-green-600 to-green-700 bottom-10 md:bottom-15 left-10 md:left-20' :
-            'bg-gradient-to-r from-green-500 to-green-600 bottom-5 md:bottom-10 right-5 md:right-10'
-          }`}
-          animate={{
-            y: [0, -20, 10, 0],
-            rotate: [0, 120, 240, 360]
-          }}
-          transition={{
-            duration: 6,
-            delay: i * 1.5,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-        />
-      ))}
-    </>
-  )
+  const FloatingOrbs = () => {
+    // Generate random positions for auroras
+    const generateRandomAurora = (index) => {
+      const positions = [
+        { top: Math.random() * 20 + 10, left: Math.random() * 30 + 5 }, // Top-left area
+        { top: Math.random() * 25 + 15, right: Math.random() * 25 + 5 }, // Top-right area
+        { top: Math.random() * 20 + 40, left: Math.random() * 40 + 30 }, // Middle area
+        { bottom: Math.random() * 25 + 15, left: Math.random() * 30 + 10 }, // Bottom-left area
+        { bottom: Math.random() * 20 + 20, right: Math.random() * 35 + 5 }, // Bottom-right area
+      ];
+      return positions[index % positions.length];
+    };
+
+    const generateRandomSize = () => ({
+      width: Math.random() * 200 + 250, // 250-450px
+      height: Math.random() * 80 + 60,  // 60-140px
+      mdWidth: Math.random() * 300 + 400, // 400-700px
+      mdHeight: Math.random() * 120 + 100  // 100-220px
+    });
+
+    return (
+      <>
+        {/* Aurora Boreal Effects */}
+        {[...Array(5)].map((_, i) => {
+          const position = generateRandomAurora(i);
+          const size = generateRandomSize();
+          const gradientAngle = Math.random() * 180 - 90; // -90 to 90 degrees
+          const borderRadius = `${Math.random() * 30 + 40}% ${Math.random() * 40 + 20}% ${Math.random() * 50 + 30}% ${Math.random() * 35 + 25}%`;
+          
+          return (
+            <motion.div
+              key={`aurora-${i}`}
+              className="absolute opacity-30 md:opacity-50"
+              style={{
+                ...position,
+                width: `${size.width}px`,
+                height: `${size.height}px`,
+                background: `linear-gradient(${gradientAngle}deg, 
+                  rgba(34, 197, 94, ${0.2 + Math.random() * 0.2}) 0%, 
+                  rgba(16, 185, 129, ${0.3 + Math.random() * 0.2}) 30%, 
+                  rgba(5, 150, 105, ${0.2 + Math.random() * 0.2}) 60%, 
+                  rgba(34, 197, 94, ${0.1 + Math.random() * 0.2}) 100%)`,
+                filter: `blur(${15 + Math.random() * 10}px)`,
+                borderRadius: borderRadius
+              }}
+              animate={{
+                rotate: [0, 360],
+                scaleX: [1, 1.2 + Math.random() * 0.3, 0.8 + Math.random() * 0.2, 1],
+                scaleY: [1, 0.8 + Math.random() * 0.2, 1.2 + Math.random() * 0.3, 1],
+                opacity: [0.2, 0.5 + Math.random() * 0.2, 0.3 + Math.random() * 0.2, 0.2]
+              }}
+              transition={{
+                duration: 12 + Math.random() * 8,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: Math.random() * 5
+              }}
+            />
+          );
+        })}
+        
+        {/* Aurora Shimmer Effects */}
+        {[...Array(4)].map((_, i) => {
+          const isHorizontal = Math.random() > 0.5;
+          const position = generateRandomAurora(i);
+          const shimmerSize = {
+            width: isHorizontal ? Math.random() * 150 + 200 : Math.random() * 50 + 30,
+            height: isHorizontal ? Math.random() * 30 + 20 : Math.random() * 100 + 80
+          };
+          
+          return (
+            <motion.div
+              key={`shimmer-${i}`}
+              className="absolute opacity-15 md:opacity-25"
+              style={{
+                ...position,
+                width: `${shimmerSize.width}px`,
+                height: `${shimmerSize.height}px`,
+                background: isHorizontal
+                  ? `linear-gradient(${Math.random() * 180}deg, transparent 0%, rgba(34, 197, 94, ${0.3 + Math.random() * 0.2}) 20%, rgba(16, 185, 129, ${0.4 + Math.random() * 0.3}) 50%, rgba(34, 197, 94, ${0.3 + Math.random() * 0.2}) 80%, transparent 100%)`
+                  : `linear-gradient(${Math.random() * 180}deg, transparent 0%, rgba(16, 185, 129, ${0.3 + Math.random() * 0.2}) 30%, rgba(5, 150, 105, ${0.4 + Math.random() * 0.2}) 60%, rgba(16, 185, 129, ${0.2 + Math.random() * 0.2}) 90%, transparent 100%)`,
+                filter: `blur(${10 + Math.random() * 8}px)`,
+                borderRadius: isHorizontal ? '100px' : '50px'
+              }}
+              animate={{
+                x: [0, (Math.random() - 0.5) * 60, (Math.random() - 0.5) * 40, 0],
+                y: [0, (Math.random() - 0.5) * 30, (Math.random() - 0.5) * 20, 0],
+                opacity: [0.15, 0.4 + Math.random() * 0.2, 0.2 + Math.random() * 0.2, 0.15],
+                scaleX: [1, 1.2 + Math.random() * 0.3, 0.9 + Math.random() * 0.2, 1],
+                scaleY: [1, 0.9 + Math.random() * 0.2, 1.1 + Math.random() * 0.3, 1]
+              }}
+              transition={{
+                duration: 10 + Math.random() * 6,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: Math.random() * 4
+              }}
+            />
+          );
+        })}
+        
+        {/* Floating Aurora Particles */}
+        {[...Array(8)].map((_, i) => {
+          const particleSize = Math.random() * 4 + 2; // 2-6px
+          const position = {
+            top: `${Math.random() * 80 + 10}%`,
+            left: `${Math.random() * 90 + 5}%`
+          };
+          
+          return (
+            <motion.div
+              key={`particle-${i}`}
+              className="absolute rounded-full opacity-40 md:opacity-60"
+              style={{
+                width: `${particleSize}px`,
+                height: `${particleSize}px`,
+                ...position,
+                background: `radial-gradient(circle, rgba(34, 197, 94, ${0.6 + Math.random() * 0.3}) 0%, rgba(16, 185, 129, ${0.3 + Math.random() * 0.2}) 70%, transparent 100%)`,
+                filter: `blur(${Math.random() * 2 + 1}px)`
+              }}
+              animate={{
+                y: [0, (Math.random() - 0.5) * 40, (Math.random() - 0.5) * 30, 0],
+                x: [0, (Math.random() - 0.5) * 30, (Math.random() - 0.5) * 20, 0],
+                opacity: [0.3, 0.7 + Math.random() * 0.2, 0.4 + Math.random() * 0.2, 0.3],
+                scale: [1, 1.3 + Math.random() * 0.5, 0.8 + Math.random() * 0.3, 1]
+              }}
+              transition={{
+                duration: 6 + Math.random() * 4,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: Math.random() * 3
+              }}
+            />
+          );
+        })}
+      </>
+    );
+  };
 
   const TeamCard = ({ member, index }) => {
     const IconComponent = member.icon
@@ -294,7 +407,7 @@ const Team = () => {
   }
 
   return (
-    <section id="equipo" className="py-20 gradient-bg relative overflow-hidden">
+    <section id="equipo" className="pt-32 md:pt-36 pb-20 gradient-bg relative z-10">
       {/* Animated Background */}
       <div className="absolute inset-0">
         <FloatingOrbs />
@@ -340,23 +453,24 @@ const Team = () => {
         </svg>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 pt-0 md:pt-1">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-4 md:mb-6 relative z-30"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
             Nuestro <span className="text-green-400">Equipo</span>
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-12">
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-3 md:mb-4">
             Un equipo de expertos apasionados por los datos y comprometidos con la excelencia en cada proyecto.
           </p>
+          <br />
         </motion.div>
 
         {/* 3D Team Cards Container */}
-        <div className="relative h-[400px] sm:h-[450px] md:h-[500px] pb-16 md:pb-20 flex items-center justify-center overflow-hidden" style={{ perspective: '1000px' }}>
+        <div className="relative h-[450px] sm:h-[500px] md:h-[550px] pb-16 md:pb-20 flex items-center justify-center z-30 mt-8 md:mt-12" style={{ perspective: '1000px' }}>
           {teamMembers.map((member, index) => (
             <TeamCard key={member.id} member={member} index={index} />
           ))}
